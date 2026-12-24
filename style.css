@@ -104,15 +104,17 @@ footer img{width:190px;margin-bottom:14px}
 .gambar{width:100%}.resep .gambar{width:150px;margin:0 auto 12px}
 .judul{background:var(--kuning);padding:36px var(--tepi) 40px}
 .judul h1{font-size:clamp(38px,4.2vw,56px)}.judul p{margin-top:10px;max-width:56ch}
-.masak{display:grid;grid-template:"b h" auto "b l" 1fr/230px 1fr;gap:16px var(--celah);padding:44px var(--tepi)}
+.masak{display:grid;grid-template:"b h" auto "b l" 1fr/290px 1fr;gap:16px var(--celah);padding:44px var(--tepi)}
 .masak+.masak::before{content:"";position:absolute;top:0;left:var(--tepi);right:var(--tepi);height:3px;background:var(--tinta)}
 .masak .gambar{width:150px;margin-bottom:18px}.masak .gambar[viewBox="0 30 400 830"]{width:92px}.masak h3{font-size:24px;margin-bottom:6px}
-.masak ul{font-weight:400}.masak li b{font-weight:600}
+.masak ul{font-weight:400;font-size:16px}.masak li b{font-weight:600}
 .masak>div{grid-area:b}.masak h2{grid-area:h}
 .masak ol{grid-area:l;margin:0;padding:0;list-style:none;counter-reset:l;max-width:60ch}
 .masak ol li{counter-increment:l;position:relative;padding:0 0 16px 50px;font-weight:400}
 .masak ol li::before{content:counter(l);position:absolute;left:0;top:-5px;font:400 32px/1.1 Tebal,Impact,sans-serif;color:var(--biru)}
 .beda{display:block;margin-top:8px;padding:12px 16px;border-radius:14px 18px 12px 16px;background:var(--langit)}
+.masak table{width:100%;border-collapse:collapse;font-size:16px}.masak caption{font:400 24px/1.1 Tebal,Impact,sans-serif;text-align:left;margin-bottom:6px}
+.masak :is(th,td){padding:6px 0;text-align:right;white-space:nowrap;border-bottom:1px solid #0003;font-weight:600}.masak tbody th{text-align:left;font-weight:400;white-space:normal}.masak :is(th,td)+*{padding-left:12px}
 .takar{float:right;font-weight:600}.masak ul:has(.takar) li{clear:both;border-bottom:1px solid #0003;padding:5px 0}
 .sesudah{padding:0 var(--tepi) 56px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .tombol{font:inherit;color:var(--krem);background:var(--tinta);border-radius:18px 14px 20px 13px;padding:12px 22px;text-decoration:none}
