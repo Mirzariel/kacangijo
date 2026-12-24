@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" data-mode="muda">
+<head>
+<meta charset="utf-8">
+<title>Norman, muda atau elegan</title>
+<meta name="claude:search" content="Website minuman kacang ijo Norman dengan tombol mode yang mengganti seluruh tampilan brand: Muda, bergambar muka, atau Elegan, bergambar polong. Berisi botol, menu, stiker, contoh tampilan jualan, dan perbandingan keduanya.">
+<meta name="description" content="Minuman kacang ijo Norman dalam dua tampilan. Ganti modenya, lalu bandingkan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc62e">
+<link rel="icon" href="assets/ikon.png">
+<link rel="preload" href="assets/tebal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Mode dipasang sebelum halaman digambar, supaya tidak berkedip.
+  { let m = location.hash.slice(1); try { if (!/^(muda|elegan)$/.test(m)) m = localStorage.getItem('norman-mode') } catch {} if (m === 'elegan') document.documentElement.dataset.mode = m; if (location.hash.slice(1) === m) try { localStorage.setItem('norman-mode', m) } catch {} }
+</script>
+<noscript><style>.mode,.geser input,.garis{display:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="bar">
+  <span class="logo"><img class="muda" src="assets/norman-tinta.svg" alt="Norman" width="560" height="150"><span class="elegan">NORMAN</span></span>
+  <div class="mode" role="group" aria-label="Ganti tampilan">
+    <button type="button" data-set="muda" aria-pressed="true">Muda</button><button type="button" data-set="elegan" aria-pressed="false">Elegan</button>
+  </div>
+  <nav aria-label="Bagian halaman"><a href="#menu">Menu</a><a href="#bandingkan">Bandingkan</a></nav>
+</header>
+
+<main>
+<!-- PEMBUKA: kedua tampilan setara -->
+<section id="pilih" class="pilih">
+  <h1>Minumannya sama. Pilih tampilannya.</h1>
+  <p>Ketuk salah satu, seluruh halaman ikut berganti. Tombolnya selalu ada di atas.</p>
+  <noscript><p>Aktifkan JavaScript untuk mengganti tampilan.</p></noscript>
+  <div class="dua">
+    <button type="button" class="p-muda" data-set="muda" data-go="pembuka"><img src="assets/botol-muda-pair.webp" alt="" width="1200" height="1050"><b>Muda</b><span>Bergambar muka</span></button>
+    <button type="button" class="p-elegan" data-set="elegan" data-go="pembuka"><img src="assets/botol-elegan-pair.webp" alt="" width="1200" height="1050"><b>Elegan</b><span>Bergambar polong</span></button>
+  </div>
+</section>
+
+<!-- HERO -->
+<section id="pembuka" class="hero">
+  <div class="muda">
+    <div><h2>Kacang ijo, tapi sekarang tinggal diminum.</h2>
+    <p>Dingin, santannya di atas. Kocok, terus minum.</p></div>
+    <img src="assets/botol-muda-pair.webp" alt="Norman Alus dan Norman Utuh" width="1200" height="1050">
+  </div>
+  <div class="elegan">
+    <div><h2>Kacang hijau dingin, dibuat setiap hari.</h2>
+    <p>Kocok sebelum diminum agar santan di bagian atas tercampur rata.</p></div>
+    <img src="assets/botol-elegan-pair.webp" alt="Norman Kacang Hijau Halus dan Kacang Hijau Utuh" width="1200" height="1050">
+  </div>
+</section>
+
+<!-- DUA VARIAN -->
+<section id="varian" class="varian">
+  <div class="muda">
+    <article class="alus"><img src="assets/stiker-muda-alus-depan.webp" alt="Muka Alus: mata setengah merem, senyum tipis" width="900" height="1080" loading="lazy"><div><h3>Alus itu kalem.</h3><p>Disaring, tanpa ampas. Minumnya mulus.</p></div></article>
+    <article class="utuh"><img src="assets/stiker-muda-utuh-depan.webp" alt="Muka Utuh: mata melotot, senyum lebar dengan kacang di gigi" width="900" height="1080" loading="lazy"><div><h3>Utuh itu heboh.</h3><p>Diblender, tidak disaring. Ampasnya ikut, jadi ada yang dikunyah.</p></div></article>
+  </div>
+  <div class="elegan">
+    <article class="alus"><h3>Halus</h3><p>Disaring, tanpa ampas.</p><img src="assets/botol-elegan-alus.webp" alt="Botol Kacang Hijau Halus" width="620" height="1000" loading="lazy"></article>
+    <article class="utuh"><h3>Utuh</h3><p>Diblender dan tidak disaring, sehingga ampas kacang hijaunya ikut terminum.</p><img src="assets/botol-elegan-utuh.webp" alt="Botol Kacang Hijau Utuh" width="620" height="1000" loading="lazy"></article>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+  <div class="muda">
+    <h2>Pilih yang mana?</h2>
+    <ul>
+      <li class="alus"><img src="assets/botol-muda-alus.webp" alt="Botol Norman Alus" width="620" height="1000" loading="lazy"><h3>Norman Alus</h3><p>Disaring, tanpa ampas.</p><p class="kecil">220 ml, dingin</p><p class="harga">Harga menyusul</p></li>
+      <li class="utuh"><img src="assets/botol-muda-utuh.webp" alt="Botol Norman Utuh" width="620" height="1000" loading="lazy"><h3>Norman Utuh</h3><p>Diblender, tidak disaring.</p><p class="kecil">220 ml, dingin</p><p class="harga">Harga menyusul</p></li>
+      <li class="tambah"><img src="assets/ketan.webp" alt="Ketan hitam di cup terpisah" width="700" height="700" loading="lazy"><h3>Tambah Ketan Hitam</h3><p>Cup-nya dipisah. Mau dicemplungin atau dimakan sendiri, bebas.</p><p class="kecil">40 g, tambahan berbayar</p><p class="harga">Harga menyusul</p></li>
+    </ul>
+  </div>
+  <div class="elegan">
+    <h2>Menu</h2>
+    <ul>
+      <li><img src="assets/botol-elegan-alus.webp" alt="Botol Kacang Hijau Halus" width="620" height="1000" loading="lazy"><div><h3>Kacang Hijau Halus</h3><p>Disaring, tanpa ampas. Disajikan dingin, 220 ml.</p></div><p class="harga">Harga menyusul</p></li>
+      <li><img src="assets/botol-elegan-utuh.webp" alt="Botol Kacang Hijau Utuh" width="620" height="1000" loading="lazy"><div><h3>Kacang Hijau Utuh</h3><p>Diblender, tidak disaring. Disajikan dingin, 220 ml.</p></div><p class="harga">Harga menyusul</p></li>
+      <li><img src="assets/ketan.webp" alt="Ketan hitam dalam wadah terpisah" width="700" height="700" loading="lazy"><div><h3>Ketan Hitam</h3><p>Pelengkap dengan biaya tambahan, disajikan dalam wadah terpisah, 40 g.</p></div><p class="harga">Harga menyusul</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CARA MINUM -->
+<section id="cara" class="cara">
+  <ol class="muda"><li><b>Kocok.</b> Santannya biar rata.</li><li><b>Buka.</b> Mumpung masih dingin.</li><li><b>Habiskan.</b> Hari ini juga, ya.</li></ol>
+  <ol class="elegan"><li><b>Kocok</b> Santan di bagian atas perlu tercampur rata.</li><li><b>Buka</b> Minumlah selagi dingin.</li><li><b>Habiskan</b> Sebaiknya diminum pada hari yang sama.</li></ol>
+</section>
+
+<!-- STIKER -->
+<section id="stiker" class="stiker">
+  <h2>Stiker depan dan belakang</h2>
+  <div class="muda baris" tabindex="0" role="group" aria-label="Stiker Muda, bisa digeser"><img src="assets/stiker-muda-alus-depan.webp" alt="Stiker depan Alus" width="900" height="1080" loading="lazy"><img src="assets/stiker-muda-alus-belakang.webp" alt="Stiker belakang Alus: Kocok dulu, pelan juga boleh" width="900" height="1080" loading="lazy"><img src="assets/stiker-muda-utuh-depan.webp" alt="Stiker depan Utuh" width="900" height="1080" loading="lazy"><img src="assets/stiker-muda-utuh-belakang.webp" alt="Stiker belakang Utuh: Kocok dulu, yang semangat" width="900" height="1080" loading="lazy"></div>
+  <div class="elegan baris" tabindex="0" role="group" aria-label="Stiker Elegan, bisa digeser"><img src="assets/stiker-elegan-alus-depan.webp" alt="Stiker depan Kacang Hijau Halus" width="880" height="1100" loading="lazy"><img src="assets/stiker-elegan-alus-belakang.webp" alt="Stiker belakang Kacang Hijau Halus" width="880" height="1100" loading="lazy"><img src="assets/stiker-elegan-utuh-depan.webp" alt="Stiker depan Kacang Hijau Utuh" width="880" height="1100" loading="lazy"><img src="assets/stiker-elegan-utuh-belakang.webp" alt="Stiker belakang Kacang Hijau Utuh" width="880" height="1100" loading="lazy"></div>
+</section>
+
+<!-- CONTOH PEMAKAIAN -->
+<section id="contoh" class="contoh">
+  <h2>Kalau sudah dipakai jualan</h2>
+  <div class="grid">
+    <figure class="toko"><div class="layar">
+      <div class="kepala"><img class="muda" src="assets/profil-muda.webp" alt="" width="512" height="512" loading="lazy"><img class="elegan" src="assets/profil-elegan.webp" alt="" width="512" height="512" loading="lazy"><p><b>Norman</b><br>Minuman kacang ijo</p></div>
+      <div class="item"><i class="alus"><img class="muda" src="assets/botol-muda-alus.webp" alt="" width="620" height="1000" loading="lazy"><img class="elegan" src="assets/botol-elegan-alus.webp" alt="" width="620" height="1000" loading="lazy"></i><p><b class="muda">Norman Alus</b><b class="elegan">Kacang Hijau Halus</b><br>Disaring, tanpa ampas</p></div>
+      <div class="item"><i class="utuh"><img class="muda" src="assets/botol-muda-utuh.webp" alt="" width="620" height="1000" loading="lazy"><img class="elegan" src="assets/botol-elegan-utuh.webp" alt="" width="620" height="1000" loading="lazy"></i><p><b class="muda">Norman Utuh</b><b class="elegan">Kacang Hijau Utuh</b><br>Diblender, tidak disaring</p></div>
+      <div class="item"><i class="tambah"><img src="assets/ketan.webp" alt="" width="700" height="700" loading="lazy"></i><p><b>Ketan Hitam</b><br>Tambahan, cup terpisah</p></div>
+    </div><figcaption>Contoh daftar menu di aplikasi pesan antar</figcaption></figure>
+    <figure class="status"><div class="muda st"><p>Hari ini tim merem atau tim melotot?</p><div class="mata"><img src="assets/profil-muda.webp" alt="Muka Norman: satu mata merem, satu melotot" width="512" height="512" loading="lazy"></div><p class="kecil">Alus dan Utuh, dibuat hari ini.</p></div><div class="elegan st"><img src="assets/profil-elegan.webp" alt="Lambang polong Norman" width="512" height="512" loading="lazy"><p>Dibuat hari ini, untuk diminum hari ini.</p><p class="kecil">Kacang Hijau Halus dan Utuh, 220 ml.</p></div><figcaption>Contoh status WhatsApp</figcaption></figure>
+    <figure class="pola"><img class="muda" src="assets/pola-muda.webp" alt="Pola mata untuk kertas dan tas" width="1200" height="900" loading="lazy"><img class="elegan" src="assets/pola-elegan.webp" alt="Pola polong dan daun untuk kertas dan tas" width="1200" height="900" loading="lazy"><figcaption>Pola untuk tas, kertas, atau spanduk</figcaption></figure>
+  </div>
+</section>
+
+<!-- BANDINGKAN: sama di kedua mode -->
+<section id="bandingkan" class="banding">
+  <h2>Bandingkan langsung</h2>
+  <p>Geser garisnya. Botol dan isinya sama persis, yang berganti hanya brandnya.</p>
+  <div class="geser" style="--x:50%">
+    <img src="assets/botol-elegan-utuh.webp" alt="Botol Utuh versi Elegan" width="620" height="1000" loading="lazy">
+    <div class="atas"><img src="assets/botol-muda-utuh.webp" alt="Botol Utuh versi Muda" width="620" height="1000" loading="lazy"></div>
+    <span class="l">Muda</span><span class="r">Elegan</span><i class="garis" aria-hidden="true"></i>
+    <input id="geser" type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan Muda dan Elegan">
+  </div>
+  <p class="cat">Isi tabel ini perkiraan, belum diuji ke pembeli.</p>
+  <table>
+    <thead><tr><td></td><th scope="col">Muda</th><th scope="col">Elegan</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Kira-kira cocok untuk</th><td data-l="Muda">Anak muda, pesan antar, dan status WhatsApp</td><td data-l="Elegan">Keluarga, tamu, kantor, dan pesanan acara</td></tr>
+      <tr><th scope="row">Nama di botol</th><td data-l="Muda">Alus dan Utuh</td><td data-l="Elegan">Kacang Hijau Halus dan Kacang Hijau Utuh</td></tr>
+      <tr><th scope="row">Kekuatannya</th><td data-l="Muda">Cepat terlihat di foto menu kecil, dan mukanya bisa terus jadi bahan konten</td><td data-l="Elegan">Jenis minumannya langsung terbaca, dan kesannya lebih tenang</td></tr>
+      <tr><th scope="row">Risikonya</th><td data-l="Muda">Bisa dikira minuman anak-anak atau terlalu bercanda</td><td data-l="Elegan">Lebih tenang, jadi lebih mudah terlewat di antara menu lain</td></tr>
+    </tbody>
+  </table>
+  <div class="tanya"><h3>Tiga pertanyaan sebelum memilih</h3><ol><li>Mana yang lebih enak ditawarkan ke tetangga?</li><li>Mana yang masih terbaca kalau HP-nya dijauhkan?</li><li>Mana yang tetap cocok setahun lagi?</li></ol><p>Mulai dari satu tampilan dulu. Satu tampilan butuh empat stiker, depan dan belakang untuk dua minuman. Kalau dua-duanya dipakai, jadi delapan.</p></div>
+  <div class="putus"><a class="p-muda" href="https://wa.me/?text=Saya%20pilih%20tampilan%20Muda">Saya pilih Muda</a><a class="p-elegan" href="https://wa.me/?text=Saya%20pilih%20tampilan%20Elegan">Saya pilih Elegan</a></div>
+  <p class="cat">Tombol ini membuka WhatsApp untuk mengirim pilihannya.</p>
+</section>
+</main>
+
+<footer><p>Gambar botol dan ketan di sini adalah gambar 3D, bukan foto. Warna minuman masih perkiraan, dan harga belum ditetapkan.</p></footer>
+<p class="sr" role="status" id="kabar"></p>
+<script src="script.js"></script>
+</body>
+</html>
