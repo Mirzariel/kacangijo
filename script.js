@@ -2,7 +2,7 @@ const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [..
 const tenang = matchMedia('(prefers-reduced-motion:reduce)')
 document.documentElement.classList.add('js')
 
-/* Mata mengikuti kursor atau sentuhan terakhir */
+/* Mata mengikuti kursor, hanya selama kursornya di atas muka */
 const mata = $$('.mata').map(e => ({ e, bola: $('.bola', e), x: 0, y: 0, tx: 0, ty: 0 }))
 let jalan = 0
 function lihat(x, y) {
@@ -10,31 +10,30 @@ function lihat(x, y) {
     const k = m.e.getBoundingClientRect()
     if (k.bottom < -200 || k.top > innerHeight + 200) continue
     const dx = x - (k.left + k.width / 2), dy = y - (k.top + k.height / 2), j = Math.hypot(dx, dy) || 1, t = Math.min(1, j / 260)
-    m.tx = dx / j * t * 92; m.ty = dy / j * t * (m.e.classList.contains('mataA') ? 40 : 84)
+    m.tx = dx / j * t * 60; m.ty = dy / j * t * (m.e.classList.contains('mataA') ? 28 : 54)
   }
   jalan ||= requestAnimationFrame(gerak)
 }
 function gerak() {
   let lagi = false
   for (const m of mata) {
-    const s = tenang.matches ? 1 : .2
+    const s = tenang.matches ? 1 : .12
     m.x += (m.tx - m.x) * s; m.y += (m.ty - m.y) * s
     if (Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > .4) lagi = true
     m.bola.setAttribute('transform', `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`)
   }
   jalan = lagi ? requestAnimationFrame(gerak) : 0
 }
-addEventListener('pointermove', e => lihat(e.clientX, e.clientY), { passive: true })
-addEventListener('pointerdown', e => lihat(e.clientX, e.clientY), { passive: true })
 
 /* Kedip sesekali, dan kaget kalau mukanya diketuk */
 const panggung = $('.panggung'), muka = $('.muka')
+for (const n of ['pointermove', 'pointerdown']) panggung.addEventListener(n, e => lihat(e.clientX, e.clientY), { passive: true })
 let tampak = true
 new IntersectionObserver(([e]) => tampak = e.isIntersecting).observe(panggung)
 setInterval(() => {
   if (!tampak || document.hidden || tenang.matches || muka.classList.contains('kaget')) return
   muka.classList.add('merem'); setTimeout(() => muka.classList.remove('merem'), 190)
-}, 4200)
+}, 7000)
 let kaget
 panggung.addEventListener('click', () => {
   muka.classList.remove('merem'); muka.classList.add('kaget')
