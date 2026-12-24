@@ -1,8 +1,12 @@
 // ISI DI SINI. Cukup ubah berkas ini, halamannya ikut berubah.
 // Yang dikosongkan tidak tampil: harga jadi "Harga menyusul", tombol pesan tidak muncul.
 window.NORMAN = {
-  // Harga dalam rupiah, tanpa titik. Contoh: alus: 12000
-  harga: { alus: null, utuh: null, ketan: null },
+  // Harga dalam rupiah. null artinya belum ditentukan.
+  harga: {
+    alus:  { langsung: 12000, shopeefood: 16000 },
+    utuh:  { langsung: 12000, shopeefood: 16000 },
+    ketan: { langsung: null, shopeefood: null },
+  },
 
   // Nomor WhatsApp untuk pesanan. Contoh: '081234567890'
   whatsapp: '',
