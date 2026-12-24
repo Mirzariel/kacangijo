@@ -1,16 +1,20 @@
-# Rencana Kacang Ijo
+# Norman
 
-Presentasi layar penuh untuk mematangkan rencana usaha kacang ijo rumahan. Semuanya ada di satu berkas, `index.html`.
+Website untuk membandingkan dua tampilan brand minuman kacang ijo Norman: **Muda** (bergambar muka) dan **Elegan** (bergambar polong). Minuman dan menunya sama, seluruh brandnya berganti lewat tombol di atas halaman.
 
-## Cara memakai
-- Lanjut: ketuk layar, geser ke atas atau ke kiri, atau tekan panah kanan.
-- Kembali: ketuk tepi kiri layar atau tekan panah kiri.
-- Layar penuh di laptop: tekan `F`.
-- Membuka layar tertentu: tambahkan `?lihat=12` di akhir alamat.
+- Langsung ke satu tampilan: tambahkan `#muda` atau `#elegan` di akhir alamat.
+- Tanpa proses build. Buka `index.html`, atau jalankan `python3 -m http.server`.
 
-## Menaruh di GitHub Pages
-1. Buka Settings, lalu Pages.
-2. Di bagian Branch, pilih `main` dan folder `/ (root)`, lalu Save.
+## Isi
+| Berkas | Isinya |
+| --- | --- |
+| `index.html` | Semua tulisan dan menu. Elemen berkelas `muda` atau `elegan` hanya tampil di mode itu. |
+| `style.css` | Warna, huruf, dan tata letak kedua mode. |
+| `script.js` | Ganti mode dan pembanding geser. |
+| `assets/` | Gambar botol 3D, stiker, foto profil, pola, dan huruf. |
+| `rencana-bubur/` | Presentasi lama untuk konsep bubur kacang ijo, disimpan sebagai arsip. |
 
-## Mengubah isi
-Cari komentar seperti `/* ---------- Uang ---------- */` di `index.html`. Setiap baris yang diawali `s(` adalah satu layar.
+## Yang belum pasti
+Harga, warna asli minuman, dan merek santan. Gambar botol adalah gambar 3D, bukan foto.
+
+Huruf: Special Gothic Condensed One, Inter Tight, Marcellus, Newsreader (SIL Open Font License).
