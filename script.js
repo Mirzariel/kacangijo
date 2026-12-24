@@ -1,6 +1,5 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)]
-const tenang = matchMedia('(prefers-reduced-motion:reduce)')
-document.documentElement.classList.add('js')
+const akar = document.documentElement, tenang = { get matches() { return akar.dataset.gerak !== 'on' } }
 
 /* Mata mengikuti kursor, hanya selama kursornya di atas muka */
 const mata = $$('.mata').map(e => ({ e, bola: $('.bola', e), x: 0, y: 0, tx: 0, ty: 0 }))
@@ -33,14 +32,13 @@ new IntersectionObserver(([e]) => tampak = e.isIntersecting).observe(panggung)
 setInterval(() => {
   if (!tampak || document.hidden || tenang.matches || muka.classList.contains('kaget')) return
   muka.classList.add('merem'); setTimeout(() => muka.classList.remove('merem'), 190)
-}, 7000)
+}, 4600)
 let kaget
 panggung.addEventListener('click', e => {
   muka.classList.remove('merem'); muka.classList.add('kaget')
   clearTimeout(kaget); kaget = setTimeout(() => muka.classList.remove('kaget'), 900)
   lempar(e.clientX); $('.ketuk').hidden = true
 })
-if (!tenang.matches) { muka.classList.add('merem'); setTimeout(() => muka.classList.remove('merem'), 650) }
 $('.ketuk').hidden = false
 
 /* Kacang lepas dari gigi, jatuh, lalu menumpuk di tepi bawah */
@@ -65,20 +63,90 @@ function lempar(x) {
 
 /* Botol naik dan cup mendarat sekali, saat bagiannya terlihat */
 const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('muncul'); io.unobserve(e.target) } }), { threshold: .3 })
-$$('.varian article,.ketan').forEach(e => io.observe(e))
+$$('.varian article,.ketan,.pesan li,.intip,.kocok').forEach(e => io.observe(e))
 
-/* Colek botolnya, ia menjawab */
-const jawab = {
-  alus: ['Hmm?', 'Pelan-pelan dong.', 'Udah disaring, tenang aja.', 'Merem lagi, ya.'],
-  utuh: ['APA?!', 'Eh, ada kacang di gigi?', 'Kunyah dulu, baru telan.', 'Colek lagi dong!'],
+/* Tombol untuk menghentikan atau memutar semua animasi */
+const tbGerak = $('.gerak')
+const namaiGerak = () => { tbGerak.textContent = tenang.matches ? 'Putar animasi' : 'Stop animasi' }
+tbGerak.hidden = false; namaiGerak()
+tbGerak.addEventListener('click', () => {
+  akar.dataset.gerak = tenang.matches ? 'on' : 'off'; namaiGerak()
+  try { localStorage.setItem('norman-gerak', akar.dataset.gerak) } catch {}
+})
+
+/* Kalimat pembuka dipecah per kata, supaya mendarat satu-satu */
+const h1 = $('.pita h1'), kata = h1.textContent.split(' ')
+h1.textContent = ''
+kata.forEach((k, i) => { const s = document.createElement('span'); s.className = 'kataku'; s.style.setProperty('--i', i); s.textContent = k; h1.append(s, ' ') })
+
+/* Mata melirik sendiri, sesekali mengunyah dan menjatuhkan kacang */
+let diSini = false
+panggung.addEventListener('pointerenter', e => { diSini = e.pointerType === 'mouse' })
+panggung.addEventListener('pointerleave', () => { diSini = false })
+setInterval(() => {
+  if (tenang.matches || document.hidden || diSini) return
+  lihat(Math.random() * innerWidth, Math.random() * innerHeight)
+}, 1900)
+function makan() {
+  muka.classList.remove('makan'); void muka.getBoundingClientRect(); muka.classList.add('makan')
+  setTimeout(() => lempar(Math.random() * innerWidth), 640)
 }
+setTimeout(() => {
+  if (!tenang.matches && tampak) makan()
+  setInterval(() => { if (!tenang.matches && !document.hidden && tampak) makan() }, 6500)
+}, 1900)
+
+/* Kacang menggelinding di bar, sejauh halaman sudah digulir */
+const gel = $('.gelinding')
+let antre = 0
+function gelinding() {
+  antre = 0
+  const p = Math.min(1, scrollY / Math.max(1, akar.scrollHeight - innerHeight)), x = 8 + p * (akar.clientWidth - 44)
+  gel.style.transform = `translateX(${x.toFixed(1)}px) rotate(${(x * 4).toFixed(0)}deg)`
+}
+addEventListener('scroll', () => { antre ||= requestAnimationFrame(gelinding) }, { passive: true })
+addEventListener('resize', gelinding); gelinding()
+
+/* Alus dan Utuh mengobrol sendiri. Dicolek, obrolannya maju. */
+const obrolan = [
+  ['utuh', 'Bangun!'], ['alus', 'Lima menit lagi.'],
+  ['utuh', 'Gigi gue bersih, kan?'], ['alus', 'Ada kacang. Tiga.'],
+  ['utuh', 'Kita dikocok, ya?'], ['alus', 'Pelan-pelan aja, please.'],
+  ['utuh', 'Lo kok bening banget?'], ['alus', 'Kan disaring.'],
+  ['utuh', 'Gue nggak.'], ['alus', 'Kelihatan.'],
+]
+const varian = $('.varian')
+let giliran = 0, ngobrol = false
+function lanjut(v) {
+  if (v && obrolan[giliran][0] !== v) giliran = (giliran + 1) % obrolan.length
+  const [siapa, teks] = obrolan[giliran]; giliran = (giliran + 1) % obrolan.length
+  const b = $(`.${siapa} .balon`, varian)
+  b.textContent = teks; b.classList.remove('goyang'); void b.offsetWidth; b.classList.add('goyang')
+}
+new IntersectionObserver(([e]) => { ngobrol = e.isIntersecting }, { threshold: .35 }).observe(varian)
+let nanti = 0
+setInterval(() => { if (ngobrol && !tenang.matches && !document.hidden && Date.now() > nanti) lanjut() }, 2300)
 for (const v of ['alus', 'utuh']) {
-  const a = $('.varian .' + v), t = $('.colek', a); let n = 0
+  const t = $(`.${v} .colek`, varian)
   t.addEventListener('click', () => {
-    $('.balon', a).textContent = jawab[v][n++ % jawab[v].length]
-    for (const e of [t, $('.balon', a)]) { e.classList.remove('goyang'); void e.offsetWidth; e.classList.add('goyang') }
+    nanti = Date.now() + 2500; lanjut(v)
+    t.classList.remove('goyang'); void t.offsetWidth; t.classList.add('goyang')
   })
+  t.addEventListener('animationend', () => t.classList.remove('goyang'))
 }
+
+/* Butir ketan jatuh ke cup, botol memberi contoh kocokan. Sekali saja. */
+const sekali = (e, f) => new IntersectionObserver(([x], o) => { if (x.isIntersecting) { o.disconnect(); if (!tenang.matches) f() } }, { threshold: .45 }).observe(e)
+sekali($('.ketan'), () => {
+  const c = $('.cup'), w = c.clientWidth
+  for (let i = 0; i < 26; i++) {
+    const b = document.createElement('i'); b.className = 'butir'; c.append(b)
+    const x = w * (.3 + Math.random() * .4), r = Math.random() * 360
+    b.animate([{ transform: `translate(${x}px,-110px) rotate(${r}deg)`, opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${x}px,${w * .24}px) rotate(${r + 200}deg)`, opacity: 1 }],
+      { duration: 420, delay: 250 + i * 55, easing: 'cubic-bezier(.5,0,1,.6)', fill: 'backwards' }).onfinish = () => b.remove()
+  }
+})
+sekali($('.kocok'), () => setTimeout(() => { if (campur === 0) { botol.classList.add('guncang'); aduk(.34) } }, 500))
 
 /* Coretan digambar sekali saat terlihat */
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('tampak'); o.disconnect() } }, { threshold: .35 }).observe($('.biasa'))
