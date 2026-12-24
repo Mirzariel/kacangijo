@@ -12,6 +12,7 @@ Ubah `isi.js` saja. Di GitHub: buka berkasnya, klik ikon pensil, isi, lalu Commi
 | Berkas | Isinya |
 | --- | --- |
 | `index.html` | Tulisan dan susunan halaman |
+| `cara-membuat/` | Bahan dan langkah membuat, tanpa takaran |
 | `isi.js` | Harga, kontak, jam buka |
 | `style.css`, `script.js` | Tampilan, gerak mata, kocok botol, hitungan pesanan |
 | `assets/` | Gambar botol 3D, stiker, dan huruf |
