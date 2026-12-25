@@ -110,4 +110,5 @@ dt{color:var(--redup);font-size:16px}.fakta dd{font-weight:600}
 @media(max-width:760px){.produk .wadah{grid-template-columns:1fr;gap:0}.produk .kata{padding-bottom:36px}}
 .tanda{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:99px;background:var(--krem);color:var(--tinta);font-size:15px;font-weight:600}
 .nomor{margin-top:12px;text-align:center;font-weight:600}
-.utuh{background:var(--kuning)}.utuh dt{color:#4a3a10}.utuh+.rinci{background:#ff5429}.utuh+.rinci dt{color:#33120a}.utuh .aksi{align-items:center}
+.p-seruput{background:var(--kuning)}.p-seruput dt{color:#4a3a10}.p-seruput+.rinci{background:#ff5429}.p-seruput+.rinci dt{color:#33120a}
+.p-kunyah{background:#ff9dbb}.p-kunyah dt{color:#4d1f2e}.p-kunyah+.rinci{background:#1f6b45;color:var(--krem)}.p-kunyah+.rinci dt{color:#d5e8dc}.p-kunyah+.rinci dl{border-color:currentColor}.p-kunyah+.rinci dl div{border-color:#fffaf040}.produk .aksi{align-items:center}

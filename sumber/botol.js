@@ -5,8 +5,9 @@ import {
   PMREMGenerator, TextureLoader, CanvasTexture, SRGBColorSpace, NeutralToneMapping, DirectionalLight, Vector2, Vector3, Object3D,
   Raycaster, BoxGeometry, BackSide,
 } from 'three'
-import ad from './stiker/s-alus-depan.webp'
-import ud from './stiker/s-utuh-depan.webp'
+import teguk from './stiker/s-teguk.webp'
+import seruput from './stiker/s-seruput.webp'
+import kunyah from './stiker/s-kunyah.webp'
 
 
 
@@ -63,18 +64,18 @@ export function alatBotol(r, adegan, minta) {
     const t = muat.load(f, minta); t.colorSpace = SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy()
     return new MeshStandardMaterial({ map: t, transparent: true, roughness: .5, envMapIntensity: .55 })
   }
-  const mStiker = { alus: stiker(ad), utuh: stiker(ud) }
-  const WARNA = { utuh: ['#98a562', '#b0bc7e'], alus: ['#aab27e', '#bcc394'] }
+  const mStiker = { teguk: stiker(teguk), seruput: stiker(seruput), kunyah: stiker(kunyah) }
+  const WARNA = { teguk: ['#aab27e', '#bcc394'], seruput: ['#6f8236', '#8fa348'], kunyah: ['#a9a65c', '#c2bd80'] }
 
   function minuman(v) {
-    const u = { titik: { value: new Vector3() }, arah: { value: new Vector3(0, 1, 0) }, santan: { value: 2.12 }, aduk: { value: 0 }, putar: { value: 0 }, gelap: { value: new Color(WARNA[v][0]) }, terang: { value: new Color(WARNA[v][1]) }, serat: { value: v === 'utuh' ? 1 : 0 } }
+    const u = { titik: { value: new Vector3() }, arah: { value: new Vector3(0, 1, 0) }, santan: { value: 2.12 }, aduk: { value: 0 }, putar: { value: 0 }, gelap: { value: new Color(WARNA[v][0]) }, terang: { value: new Color(WARNA[v][1]) }, serat: { value: v === 'seruput' ? 1 : 0 }, bulir: { value: v === 'kunyah' ? 1 : 0 } }
     const m = new MeshStandardMaterial({ roughness: .42, side: DoubleSide, envMapIntensity: .5 })
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, u)
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO,vW;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;vW=(modelMatrix*vec4(position,1.)).xyz;')
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vO,vW;uniform vec3 titik,arah,gelap,terang;uniform float santan,aduk,putar,serat;
+        varying vec3 vO,vW;uniform vec3 titik,arah,gelap,terang;uniform float santan,aduk,putar,serat,bulir;
         float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
           return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -82,10 +83,14 @@ export function alatBotol(r, adegan, minta) {
         .replace('#include <color_fragment>', `
         float dalam=dot(titik-vW,arah);if(dalam<0.)discard;
         vec3 krem=vec3(.95,.90,.79);vec3 isi=mix(gelap,terang,smoothstep(0.,10.,vO.y));
-        /* Bulir kacang Utuh: mengendap di dasar, menyebar kalau dikocok */
+        /* Seruput: ampas halus dari kacang yang diblender */
+        float bintik=n3(vO*9.)*.6+n3(vO*17.)*.4;
+        isi=mix(isi,isi*.6,serat*smoothstep(.58,.74,bintik)*.6);
+        isi=mix(isi,vec3(.50,.54,.20),serat*smoothstep(.62,.76,n3(vO*vec3(11.,9.,11.)+30.))*.45);
+        /* Kunyah: kacang rebus utuh, mengendap di dasar, menyebar kalau dikocok */
         vec2 kb=vec2(atan(vO.z,vO.x)*2.5/.78,vO.y/.56);float brs=floor(kb.y);kb.x+=.5*mod(brs,2.);vec2 kl=vec2(floor(kb.x),brs);
         float ac=h3(vec3(kl,3.)),ac2=h3(vec3(kl,11.));vec2 qb=fract(kb)-.5-vec2(ac-.5,ac2-.5)*.22;float pt=(ac2-.5)*2.4;qb=mat2(cos(pt),-sin(pt),sin(pt),cos(pt))*(qb*vec2(1.3,1.));
-        float ada=step(ac,serat*mix(1.15*smoothstep(5.2,.6,vO.y),.42,aduk)),jb=length(qb*vec2(1.,1.35));
+        float ada=step(ac,bulir*mix(1.2*smoothstep(8.2,2.,vO.y),.5,aduk)),jb=length(qb*vec2(1.,1.35));
         vec3 wb=mix(vec3(.17,.27,.04),vec3(.36,.48,.12),smoothstep(-.35,.35,qb.y));wb=mix(wb,vec3(.80,.80,.58),smoothstep(.10,.06,length(qb*vec2(.8,2.2))));
         isi=mix(isi,isi*.72,ada*smoothstep(.56,.40,jb));isi=mix(isi,wb,ada*smoothstep(.44,.38,jb));
         float leleh=(fb(vec3(vO.x,vO.y*.3,vO.z)*1.1)-.5)*3.4+(n3(vec3(vO.x*3.4,vO.y*.9,vO.z*3.4))-.5)*1.1;

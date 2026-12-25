@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/alus/:x*", "destination": "/teguk/", "permanent": false },
+    { "source": "/utuh/:x*", "destination": "/seruput/", "permanent": false }
+  ]
+}

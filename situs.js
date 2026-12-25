@@ -15,7 +15,7 @@ if (tm) {
 
 const { harga: h, whatsapp, shopeefood, jam } = window.NORMAN || {}
 const angka = v => Number(String(v ?? '').replace(/\D/g, '')) || 0   // '12.000' dan 12000 sama saja
-const harga = j => { const v = h?.alus; return angka(v && typeof v === 'object' ? v[j] : v) }
+const harga = (j, varian = 'teguk') => { const v = h?.[varian]; return angka(v && typeof v === 'object' ? v[j] : v) }
 const rupiah = n => n ? 'Rp' + Math.round(n).toLocaleString('id-ID') : 'Harga menyusul'
 let wa = String(whatsapp ?? '').replace(/\D/g, '').replace(/^(62)?0?/, '62')
 if (wa.length < 10) wa = ''
@@ -29,8 +29,8 @@ for (const [url, teks] of [[wa && 'https://wa.me/' + wa, 'WhatsApp'], [shopee, '
 }
 if (jam) { const p = $('[data-jam]'); p.textContent = 'Buka ' + jam; p.hidden = false }
 
-for (const e of $$('[data-harga]')) e.textContent = rupiah(harga(e.dataset.harga))
-const murah = Math.min(...['langsung', 'shopeefood'].map(harga).filter(Boolean))
+for (const e of $$('[data-harga]')) e.textContent = rupiah(harga(e.dataset.harga, e.dataset.varian))
+const murah = Math.min(...['langsung', 'shopeefood'].map(j => harga(j)).filter(Boolean))
 for (const e of $$('[data-mulai]')) e.textContent = Number.isFinite(murah) ? 'Mulai ' + rupiah(murah) : 'Menyusul'
 
 /* Nomor di bawah tombol pesan ikut isi.js. Pesannya langsung terisi. */

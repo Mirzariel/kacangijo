@@ -5,14 +5,15 @@ import {
   HemisphereLight, MeshLambertMaterial, MeshStandardMaterial, MeshPhysicalMaterial, Shape, ExtrudeGeometry, CylinderGeometry, SphereGeometry, BoxGeometry, PlaneGeometry, LatheGeometry, TorusGeometry, ConeGeometry, DoubleSide, CanvasTexture, TextureLoader, SRGBColorSpace,
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import mukaAlus from './stiker/muka-alus.webp'
-import mukaUtuh from './stiker/muka-utuh.webp'
+import mukaTeguk from './stiker/muka-teguk.webp'
+import mukaSeruput from './stiker/muka-seruput.webp'
+import mukaKunyah from './stiker/muka-kunyah.webp'
 import { alatBotol, jepit, halus, campur } from './botol.js'
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)]
 const akar = document.documentElement, tenang = matchMedia('(prefers-reduced-motion: reduce)'), uji = new URLSearchParams(location.search).has('uji')
 const pental = t => { t = jepit(t); return t === 0 || t === 1 ? t : 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2 }
-const ruang = ['beranda', 'isi', 'proses', 'pesan', 'tanya', 'untung', 'v-alus', 'v-utuh'].map(x => document.getElementById(x)), bahan = $$('[data-bahan]')
+const ruang = ['beranda', 'isi', 'proses', 'pesan', 'tanya', 'untung', 'v-teguk', 'v-seruput', 'v-kunyah'].map(x => document.getElementById(x)), bahan = $$('[data-bahan]')
 
 try { mulai() } catch (e) { console.warn(e); akar.classList.add('datar') }
 
@@ -67,8 +68,8 @@ function mulai() {
       },
     }
   }
-  const botol = (v = 'alus') => { const o = alat.botol(v, true); adegan.remove(o.bayang); o.badan.children[0].castShadow = o.badan.children[3].castShadow = true; o.badan.children[0].receiveShadow = false; return o }
-  /* Mata Norman: kelopak turun untuk Alus, melotot untuk Utuh. Bola matanya mengikuti kursor. */
+  const botol = (v = 'teguk') => { const o = alat.botol(v, true); adegan.remove(o.bayang); o.badan.children[0].castShadow = o.badan.children[3].castShadow = true; o.badan.children[0].receiveShadow = false; return o }
+  /* Mata Norman: kelopak turun untuk Teguk, melotot untuk Seruput. Bola matanya mengikuti kursor. */
   const daftarMata = [], mMata = cat('#fffaf0', { roughness: .22 }), mHitam = cat('#17110f', { roughness: .18 })
   const mata = (j, kelopak, x, y, z, g) => {
     const q = new Group(), k = new Group(); q.position.set(x, y, z); q.add(k); g.add(q); buat(new SphereGeometry(j, 48, 32), mMata, 0, 0, 0, k)
@@ -91,11 +92,11 @@ function mulai() {
 
   ruangBaru(g => {   // Beranda
     const utama = botol(); g.add(utama.g)
-    const a = lengkung(20.5, 24.4, 2.5, 2.4, W.pink, 0, 0, -9, g), b = lengkung(15, 20.4, 1.9, 2.4, W.langit, 0, 0, -6.4, g), c = tabung(7.2, 3, W.krem, 0, 0, 0, g), kedua = botol('utuh'); g.add(kedua.g)
-    const d = kotak(6, 1.6, 6, W.kuning, 10, 0, 1.5, g), e = kotak(4.4, 3.4, 4.4, W.biru, 11.6, 0, -3.6, g), bola = mata(2, null, 10, 3.6, 1.5, g)
-    const f1 = tabung(2.6, 5.4, W.kuning, -11.4, 0, -1.6, g), h = mata(2.7, W.biru, -11.4, 7.9, -1.6, g)
-    const kc = pelompat(kacang(46, (q, i) => { let x, z; do { x = (acak() - .5) * 27; z = 2 + acak() * 9 } while (Math.hypot(x, z) < 8 || x > 6 && z < 5.4); q.position.set(x, .32, z) }, g)); let turun = 0, lompatan = 0
-    return { utama, kotak: [28, 27, 11.2], lampu: [-42, 42, '#ffe9c8'], gerak(m, dt, t, h1) {
+    const a = lengkung(24, 25.4, 2.5, 2.4, W.pink, 0, 0, -9, g), b = lengkung(18.4, 21.6, 1.9, 2.4, W.langit, 0, 0, -6.4, g), c = tabung(9.4, 3, W.krem, 0, 0, 0, g), lain = [botol('seruput'), botol('kunyah')]; lain.forEach(o => g.add(o.g))
+    const d = kotak(6, 1.6, 6, W.kuning, 12.6, 0, 1.5, g), e = kotak(4.4, 3.4, 4.4, W.biru, 14.2, 0, -3.6, g), bola = mata(2, null, 12.6, 3.6, 1.5, g)
+    const f1 = tabung(2.6, 5.4, W.kuning, -13.2, 0, -1, g), h = mata(2.7, W.biru, -13.2, 7.9, -1, g)
+    const kc = pelompat(kacang(46, (q, i) => { let x, z; do { x = (acak() - .5) * 31; z = 2 + acak() * 10 } while (Math.hypot(x, z) < 10.2 || x > 8 && z < 5.4); q.position.set(x, .32, z) }, g)); let turun = 0, lompatan = 0
+    return { utama, kotak: [32, 28, 11.6], lampu: [-42, 42, '#ffe9c8'], gerak(m, dt, t, h1) {
       ;[a, b].forEach((x, i) => geser(x, -26, pental((m - i * .1) / .75))); [c, d, e, f1, h].forEach((x, i) => geser(x, -7, pental((m - .15 - i * .06) / .6)))
       geser(bola, 16, halus(.2, .75, m))
       if (m < .1) { turun = 0; lompatan = 0 }
@@ -104,21 +105,21 @@ function mulai() {
       const u = Math.max(0, m - 1.6) / 2.6, ke2 = Math.floor(u) % 2, f = u % 1, w = jepit(f / .32), k1 = ke2 ? 1 - w : w
       if (m > 1.6 && !tenang.matches) {
         if (Math.floor(u) !== lompatan && w > .98) { lompatan = Math.floor(u); kc.loncat(7) }
-        bola.position.set(campur(10, 11.6, k1), campur(3.6, 5.4, k1) + Math.sin(w * Math.PI) * 5 + Math.abs(Math.sin(jepit((f - .32) / .18) * Math.PI)) * .7, campur(1.5, -3.6, k1)); const g1 = w < 1 ? 0 : (1 - jepit((f - .32) / .08)) * .22; bola.scale.set(1 + g1, 1 - g1, 1 + g1)
-      } else bola.position.set(10, bola.position.y, 1.5)
+        bola.position.set(campur(12.6, 14.2, k1), campur(3.6, 5.4, k1) + Math.sin(w * Math.PI) * 5 + Math.abs(Math.sin(jepit((f - .32) / .18) * Math.PI)) * .7, campur(1.5, -3.6, k1)); const g1 = w < 1 ? 0 : (1 - jepit((f - .32) / .08)) * .22; bola.scale.set(1 + g1, 1 - g1, 1 + g1)
+      } else bola.position.set(12.6, bola.position.y, 1.5)
       if (utama.ll < 0 && utama.lompat < .4 && utama.ll < -14) kc.loncat(13)
       kc.jalan(dt); d.rotation.y = halus(0, 1, m) * 6.283; f1.rotation.y = 0
-      langkah(utama, dt, t, { x: -3.3, kx: 0, jauh: 99, hadap: h1 + .12 }); taruh(utama, 0, 3 + 14 * (1 - halus(.15, .62, m)), 0)
-      langkah(kedua, dt, t, { x: 3.3, kx: 0, jauh: 99, hadap: h1 - .1 }); taruh(kedua, 0, 3 + 14 * (1 - halus(.3, .77, m)), 0)
+      langkah(utama, dt, t, { x: -5.7, kx: 0, jauh: 99, hadap: h1 + .14 }); taruh(utama, 0, 3 + 14 * (1 - halus(.15, .62, m)), 0)
+      lain.forEach((o, i) => { langkah(o, dt, t, { x: i * 5.7, kx: 0, jauh: 99, hadap: h1 - i * .14 }); taruh(o, 0, 3 + 14 * (1 - halus(.27 + i * .12, .74 + i * .12, m)), i ? 0 : 1.6) })
     } }
   })
 
   let hop = [0, 0, 0, 0, 0], benda = [], pilih = 0, giliran = 0
   ruangBaru(g => {   // Isi
     const utama = botol(); g.add(utama.g)
-    const piring = buat(new CylinderGeometry(11, 11, 1.2, 96).rotateX(Math.PI / 2), W.kuning, 0, 11, -11, g), pusat = tabung(6.2, 2.2, W.pink, 0, 0, -4.2, g), kedua = botol('utuh'); g.add(kedua.g)
+    const piring = buat(new CylinderGeometry(11, 11, 1.2, 96).rotateX(Math.PI / 2), W.kuning, 0, 11, -11, g), pusat = tabung(8.6, 2.2, W.pink, 0, 0, -5.4, g), lain = [botol('seruput'), botol('kunyah')]; lain.forEach(o => g.add(o.g))
     const sinarnya = new Group(); sinarnya.position.z = -13; g.add(sinarnya); for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, q = kotak(1.5, 3.4, .8, i % 2 ? W.langit : W.pink, 0, 0, 0, sinarnya, .35); q.position.set(Math.sin(a) * 14, Math.cos(a) * 14, 0); q.rotation.z = -a }
-    const P = [[-9.6, -1.5, 5.6, W.langit], [0, 5.4, 1.6, W.krem], [9.6, -1.5, 6.4, W.merah], [-6.1, 3.4, 3.2, W.pink], [6.1, 3.4, 3.6, W.kuning]]
+    const P = [[-11.4, -.6, 4.6, W.langit], [0, 5.4, 1.6, W.krem], [11.4, -.6, 5.2, W.merah], [-6.2, 4.4, 2.6, W.pink], [6.2, 4.4, 2.8, W.kuning]]
     benda = P.map(([x, z, h, m], i) => { const q = new Group(); tabung(2.5, h, m, 0, 0, 0, q); const b = new Group(); b.position.y = h; q.add(b); q.position.set(x, 0, z); g.add(q); q.userData = { b, h, i }; return q })
     const [air, biji, santan, gula, garam] = benda.map(q => q.userData.b)
     const gelas = p => new LatheGeometry(p.map(v => new Vector2(...v)), 64)
@@ -129,12 +130,12 @@ function mulai() {
     buat(new SphereGeometry(2.15, 48, 24, 0, 6.3, 1.571, 1.571), W.cokelat, 0, 0, 0, kel); buat(gelas([[1.6, -.5], [1.62, 0], [2.14, 0]]), cat('#fffaf0', { side: DoubleSide }), 0, .02, 0, kel); buat(new CylinderGeometry(1.62, 1.5, .1, 48), cat('#fffdf6', { roughness: .25 }), 0, -.32, 0, kel)
     for (const [x, y, z, a] of [[-.85, 0, .4, .2], [.75, 0, .7, -.3], [.1, 0, -.9, .6], [0, 1.25, .1, .9]]) { const k = kotak(1.25, 1.25, 1.25, W.putih, x, y, z, gula, .14); k.rotation.y = a }
     buat(gelas([[0, 0], [1, 0], [1.9, 1.3], [1.82, 1.34], [0, .6]]), cat('#2f55d4', { side: DoubleSide }), 0, 0, 0, garam); buat(new ConeGeometry(1.6, 1.5, 48), W.putih, 0, 1.75, 0, garam)
-    return { utama, kotak: [26, 28, 11.4], lampu: [38, 50, '#fff1d6'], gerak(m, dt, t, h1) {
+    return { utama, kotak: [28, 28, 11.4], lampu: [38, 50, '#fff1d6'], gerak(m, dt, t, h1) {
       const s = sempit ? .74 : 1
       if (!tenang.matches && (giliran += dt) > 2.4) sorotBahan((pilih + 1) % 5)
       geser(piring, -26, pental(m / .7)); sinarnya.position.y = piring.position.y; sinarnya.rotation.z = t * .12; sinarnya.scale.setScalar(pental((m - .3) / .7) || .001); geser(pusat, -4, halus(.05, .4, m))
       benda.forEach((q, i) => { q.position.x = P[i][0] * s; const k = pental((m - .15 - i * .07) / .6); q.scale.y = Math.max(.02, k); q.position.y = tenang.matches ? 0 : -.55 + Math.sin(t * 1.5 + i * 1.26) * .5; hop[i] = Math.max(0, hop[i] - dt / .7); const b = q.userData.b; b.position.y = q.userData.h + Math.sin(hop[i] * Math.PI) * 2.6; b.rotation.y += (pilih === i ? dt * .7 : 0); b.scale.setScalar(campur(b.scale.x, pilih === i ? 1.16 : 1, Math.min(1, dt * 9))) })
-      langkah(utama, dt, t, { x: -2.9, kx: 0, jauh: 99, hadap: h1 + .1 }); taruh(utama, 0, 2.2, -4.2); langkah(kedua, dt, t, { x: 2.9, kx: 0, jauh: 99, hadap: h1 - .1 }); taruh(kedua, 0, 2.2, -4.2)
+      langkah(utama, dt, t, { x: -5.5, kx: 0, jauh: 99, hadap: h1 + .1 }); taruh(utama, 0, 2.2, -4.8); lain.forEach((o, i) => { langkah(o, dt, t, { x: i * 5.5, kx: 0, jauh: 99, hadap: h1 - i * .1 }); taruh(o, 0, 2.2, i ? -4.8 : -4) })
     } }
   })
   /* Bahan disorot bergantian, dan ikut kursor kalau daftarnya ditunjuk */
@@ -143,7 +144,7 @@ function mulai() {
 
   const JARAK = 20.4; let teluk = []
   ruangBaru(g => {   // Proses
-    const utama = botol('utuh'); g.add(utama.g)
+    const utama = botol('seruput'); g.add(utama.g)
     const jalur = new Group(); g.add(jalur)
     const warna = [[W.biru, W.langit], [W.merah, W.krem], [W.langit, W.biru], [W.pink, W.merah]]
     const kedua = botol()
@@ -222,7 +223,7 @@ function mulai() {
 
   let condong = 0, mauCondong = 0
   ruangBaru(g => {   // Tanya
-    const utama = botol('utuh'); g.add(utama.g)
+    const utama = botol('kunyah'); g.add(utama.g)
     const u = [[13, 1.5, W.tua], [10, 3, W.langit], [6.8, 4.5, W.pink]].map(([a, h, m], i) => tabung(a, h, m, 0, 0, -1, g))
     const a = lengkung(11, 19, 2, 2.2, W.kuning, -8.6, 0, -11, g), b = lengkung(11, 23, 2, 2.2, W.merah, 8.2, 0, -11.5, g)
     const besar = new Group(); g.add(besar); besar.position.set(9.6, 1.5, 5.4); const bj = buat(new SphereGeometry(2, 48, 32), cat('#5f9a2a', { roughness: .3 }), 0, 1.9, 0, besar); bj.scale.set(1.3, 1, 1); const hil = buat(new SphereGeometry(.5, 24, 16), W.krem, .3, 3.55, 1, besar); hil.scale.set(1.6, .5, .7); hil.rotation.x = .5
@@ -237,26 +238,26 @@ function mulai() {
 
   ruangBaru(g => {   // Keuntungan: dikocok, dibuka, lalu mulai lagi
     const utama = botol(); g.add(utama.g)
-    const kedua = botol('utuh'); g.add(kedua.g); tabung(8.6, 1.6, W.merah, 0, 0, 0, g); tabung(6.8, 1.4, W.kuning, 0, 1.6, 0, g); lengkung(20.5, 24, 2.5, 2.4, W.biru, 0, 0, -9, g); lengkung(15, 20, 1.9, 2.4, W.pink, 0, 0, -6.6, g)
-    const n = 34, awan = kacang(n, () => {}, g), b = new Object3D(), A = Array.from({ length: n }, (_, i) => [i / n * 6.283, 9.4 + acak() * 2, acak() * 6.283, .5 + acak() * .7])
-    return { utama, kotak: [24, 27.5, 11.2], lampu: [26, 38, '#fff3dc'], gerak(m, dt, t, h1) {
+    const lain = [botol('seruput'), botol('kunyah')]; lain.forEach(o => g.add(o.g)); tabung(11, 1.6, W.merah, 0, 0, 0, g); tabung(9.4, 1.4, W.kuning, 0, 1.6, 0, g); lengkung(25, 25.4, 2.5, 2.4, W.biru, 0, 0, -9, g); lengkung(19.4, 21.6, 1.9, 2.4, W.pink, 0, 0, -6.6, g)
+    const n = 40, awan = kacang(n, () => {}, g), b = new Object3D(), A = Array.from({ length: n }, (_, i) => [i / n * 6.283, 11.4 + acak() * 1.6, acak() * 6.283, .5 + acak() * .7])
+    return { utama, kotak: [27.5, 28.5, 11.8], lampu: [26, 38, '#fff3dc'], gerak(m, dt, t, h1) {
       const diam = tenang.matches, a = t * .32
       A.forEach(([s, j, f, k], i) => { const x = s + a; b.position.set(Math.cos(x) * j, 10 + Math.sin(x) * 3.4 + Math.sin(t * 1.4 + f) * k, Math.sin(x) * j * .8); b.rotation.set(f + t * k, s, f); b.scale.setScalar(1.25); b.updateMatrix(); awan.setMatrixAt(i, b.matrix) }); awan.instanceMatrix.needsUpdate = true
-      ;[utama, kedua].forEach((o, i) => {
-        const c = diam ? 0 : (t + i * 5) % 10, sisi = i ? 1 : -1; o.aduk = halus(1.2, 3.2, c) * (1 - halus(7.4, 9.8, c))
-        langkah(o, dt, t, { x: sisi * 3.2, kx: 0, jauh: 99, hadap: h1 - sisi * .1, kocok: halus(1, 1.4, c) * (1 - halus(2.9, 3.4, c)) * .7, buka: halus(3.9, 4.6, c) * (1 - halus(6.4, 7.1, c)) * .8 }); taruh(o, 0, 3 + halus(.7, 1, c) * (1 - halus(3.2, 3.7, c)) * 1.6, 0)
+      ;[utama, ...lain].forEach((o, i) => {
+        const c = diam ? 0 : (t + i * 3.33) % 10, sisi = i - 1; o.aduk = halus(1.2, 3.2, c) * (1 - halus(7.4, 9.8, c))
+        langkah(o, dt, t, { x: sisi * 5.8, kx: 0, jauh: 99, hadap: h1 - sisi * .1, kocok: halus(1, 1.4, c) * (1 - halus(2.9, 3.4, c)) * .7, buka: halus(3.9, 4.6, c) * (1 - halus(6.4, 7.1, c)) * .8 }); taruh(o, 0, 3 + halus(.7, 1, c) * (1 - halus(3.2, 3.7, c)) * 1.6, sisi ? 0 : 1.4)
       })
     } }
   })
 
-  /* Dua varian: muka stikernya jadi papan besar di belakang botol */
-  for (const [v, gambar, tepi, alas, tiang] of [['alus', mukaAlus, W.krem, W.pink, W.langit], ['utuh', mukaUtuh, W.krem, W.biru, W.merah]]) ruangBaru(g => {
-    const kiri = v === 'alus', a = kiri ? 1 : -1, utama = botol(v); g.add(utama.g)
+  /* Tiga varian: muka stikernya jadi papan besar di belakang botol */
+  for (const [v, gambar, tepi, alas, tiang] of [['teguk', mukaTeguk, W.krem, W.pink, W.langit], ['seruput', mukaSeruput, W.krem, W.biru, W.merah], ['kunyah', mukaKunyah, W.krem, W.kuning, W.tua]]) ruangBaru(g => {
+    const urut = ['teguk', 'seruput', 'kunyah'].indexOf(v), a = 1, utama = botol(v); g.add(utama.g)
     const p = papan(gambar, tepi, g), alasnya = tabung(4.6, 2.4, alas, 7.2 * a, 0, 3.6, g); kotak(17, 2.2, 5, tiang, -2.6 * a, 0, -4, g, .5)
     const kc = pelompat(kacang(26, q => { let x, z; do { x = (acak() - .5) * 27; z = 1.5 + acak() * 8 } while (Math.hypot(x - 7.2 * a, z - 3.6) < 5.4); q.position.set(x, .32, z) }, g)); let giliran = 0
-    return { utama, kotak: [27, 24.5, 9.8], lampu: [-24 * a, 44, '#fff1dc'], gerak(m, dt, t, h1) {
-      const diam = tenang.matches, n = Math.floor((t + (kiri ? 0 : 2.2)) / 4.4); if (!diam && n !== giliran) { giliran = n; utama.ll = 22; utama.laju += 6.5; kc.loncat(9) }
-      p.position.set(-2.6 * a, 10.3 + (diam ? 0 : Math.sin(t * 1.3 + a) * .22), -4); p.rotation.set(0, .1 * a + (diam ? 0 : Math.sin(t * .8) * .05), diam ? 0 : Math.sin(t * 1.1 + a) * .035); kc.jalan(dt)
+    return { utama, kotak: [25.4, 24.5, 9.8], lampu: [-24 * a, 44, '#fff1dc'], gerak(m, dt, t, h1) {
+      const diam = tenang.matches, n = Math.floor((t + urut * 1.5) / 4.5); if (!diam && n !== giliran) { giliran = n; utama.ll = 22; utama.laju += 6.5; kc.loncat(9) }
+      p.position.set(-2.6 * a, 10.3 + (diam ? 0 : Math.sin(t * 1.3 + urut * 2) * .22), -4); p.rotation.set(0, .1 * a + (diam ? 0 : Math.sin(t * .8) * .05), diam ? 0 : Math.sin(t * 1.1 + urut * 2) * .035); kc.jalan(dt)
       langkah(utama, dt, t, { x: 7.2 * a, kx: 0, jauh: 99, hadap: h1 - .12 * a }); taruh(utama, 0, 2.4, 3.6)
     } }
   })

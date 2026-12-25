@@ -11,13 +11,13 @@
 .ruang .garis{background:none;color:var(--teks)}.ruang .garis:hover{background:var(--teks);color:var(--dinding);opacity:1}
 .ruang :focus-visible{outline-color:var(--teks)}.nota :focus-visible{outline-color:var(--tinta)}
 
-/* Dua varian berdampingan, masing-masing setengah layar */
+/* Tiga varian berdampingan */
 .sembunyi{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.duo{padding:0;display:grid;grid-template-columns:1fr 1fr}
-.duo>.ruang>.wadah{display:block;width:min(536px,100% - 48px);min-height:0;margin:0 24px 0 auto}.duo>#v-utuh>.wadah{margin:0 auto 0 24px}
-.duo .set,.kanan .duo .set{height:400px;margin:20px 0 0}
+.duo{padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.duo>.ruang>.wadah{display:block;width:min(340px,100% - 48px);min-height:0}
+.duo .set{aspect-ratio:26/25;margin:20px -30px 0}
 .duo .kata{padding:20px 0 56px}.duo h3{font-size:44px;line-height:1;margin-top:14px}.duo .kata>p:not(.aksi,.tanda){margin-top:12px}.duo .harga{margin-top:20px}.duo dt{color:inherit}.duo .aksi{margin-top:22px}
-#v-alus .tanda{background:var(--kuning)}#v-utuh .tanda{background:var(--tinta);color:var(--krem)}
+#v-teguk .tanda{background:var(--kuning)}:is(#v-seruput,#v-kunyah) .tanda{background:var(--tinta);color:var(--krem)}
 .tambahan{grid-column:1/-1;background:var(--krem);color:var(--tinta)}
 .tambahan .wadah{display:flex;align-items:center;gap:22px;padding:16px 0}.tambahan img{width:74px}.tambahan p{max-width:52ch}.tambahan b{display:block}.tambahan .tanda{margin-left:auto;flex:none;background:var(--tinta);color:var(--krem)}
 .duo>h2{grid-column:1/-1;background:var(--tinta);color:var(--krem);text-align:center;padding:36px 24px}
@@ -52,8 +52,9 @@
 .kaki-bawah button{background:none;color:inherit;font:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}.kaki-bawah button:hover{color:#fff}.kaki-bawah button{justify-self:start;align-self:flex-start}
 
 /* Tanpa WebGL atau tanpa JavaScript: foto botol biasa */
-:is(.datar,html:not(.js)) .ruang:not(#proses) .set{background:url(assets/botol-alus.webp) center/auto min(88%,480px) no-repeat}
-:is(.datar,html:not(.js)) #v-utuh .set{background-image:url(assets/botol-utuh.webp)!important}
+:is(.datar,html:not(.js)) .ruang:not(#proses) .set{background:url(assets/botol-teguk.webp) center/auto min(88%,480px) no-repeat}
+:is(.datar,html:not(.js)) #v-seruput .set{background-image:url(assets/botol-seruput.webp)!important}
+:is(.datar,html:not(.js)) #v-kunyah .set{background-image:url(assets/botol-kunyah.webp)!important}
 :is(.datar,html:not(.js)) #proses .set,.datar .ruang canvas{display:none!important}
 
 @media(prefers-reduced-motion:no-preference){
@@ -74,7 +75,7 @@
   .ruang .nota{padding:16px 18px 18px}
   #untung>.wadah{padding:0 0 44px}.kepala-tengah{text-align:left;margin:22px 0 20px}#untung .set{margin:0 -20px}
   #untung ul{display:block;border-top:2px solid}#untung li{max-width:none;padding:14px 0;border-bottom:1px solid #17110f33}#untung li p{margin-top:4px;font-size:16px;line-height:1.5}
-  .duo{display:block}.duo>.ruang>.wadah,.duo>#v-utuh>.wadah{display:flex;width:calc(100% - 40px);margin:0 auto}.duo .set{height:330px;margin:0 -20px}.duo .kata{padding:20px 0 40px}.duo h3{font-size:38px}
+  .duo{display:block}.duo>.ruang>.wadah{display:flex;width:calc(100% - 40px);margin:0 auto}.duo .set{aspect-ratio:auto;height:330px;margin:0 -20px}.duo .kata{padding:20px 0 40px}.duo h3{font-size:38px}
   .tambahan .wadah{gap:14px}.tambahan img{width:58px}.tambahan p{font-size:16px;line-height:1.45}
   #proses{background:var(--dinding)}#proses>canvas,#proses .set{display:none}#proses>.wadah{padding:44px 0}
   .kepala{display:block}.kepala .tombol{margin-top:16px}

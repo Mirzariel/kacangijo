@@ -3,9 +3,10 @@
 window.NORMAN = {
   // Harga dalam rupiah. null artinya belum ditentukan.
   harga: {
-    alus:  { langsung: 12000, shopeefood: 16000 },
-    utuh:  { langsung: 12000, shopeefood: 16000 },
-    ketan: { langsung: null, shopeefood: null },
+    teguk:   { langsung: 12000, shopeefood: 16000 },
+    seruput: { langsung: 12000, shopeefood: 16000 },
+    kunyah:  { langsung: 12000, shopeefood: 16000 },
+    ketan:   { langsung: null, shopeefood: null },
   },
 
   // Nomor WhatsApp untuk pesanan. Contoh: '081234567890'
