@@ -64,7 +64,7 @@ export function alatBotol(r, adegan, minta) {
     return new MeshStandardMaterial({ map: t, transparent: true, roughness: .5, envMapIntensity: .55 })
   }
   const mStiker = { alus: stiker(ad), utuh: stiker(ud) }
-  const WARNA = { utuh: ['#6f8236', '#8fa348'], alus: ['#aab27e', '#bcc394'] }
+  const WARNA = { utuh: ['#98a562', '#b0bc7e'], alus: ['#aab27e', '#bcc394'] }
 
   function minuman(v) {
     const u = { titik: { value: new Vector3() }, arah: { value: new Vector3(0, 1, 0) }, santan: { value: 2.12 }, aduk: { value: 0 }, putar: { value: 0 }, gelap: { value: new Color(WARNA[v][0]) }, terang: { value: new Color(WARNA[v][1]) }, serat: { value: v === 'utuh' ? 1 : 0 } }
@@ -82,9 +82,12 @@ export function alatBotol(r, adegan, minta) {
         .replace('#include <color_fragment>', `
         float dalam=dot(titik-vW,arah);if(dalam<0.)discard;
         vec3 krem=vec3(.95,.90,.79);vec3 isi=mix(gelap,terang,smoothstep(0.,10.,vO.y));
-        float bintik=n3(vO*9.)*.6+n3(vO*17.)*.4;
-        isi=mix(isi,isi*.6,serat*smoothstep(.58,.74,bintik)*.6);
-        isi=mix(isi,vec3(.50,.54,.20),serat*smoothstep(.62,.76,n3(vO*vec3(11.,9.,11.)+30.))*.45);
+        /* Bulir kacang Utuh: mengendap di dasar, menyebar kalau dikocok */
+        vec2 kb=vec2(atan(vO.z,vO.x)*2.5/.78,vO.y/.56);float brs=floor(kb.y);kb.x+=.5*mod(brs,2.);vec2 kl=vec2(floor(kb.x),brs);
+        float ac=h3(vec3(kl,3.)),ac2=h3(vec3(kl,11.));vec2 qb=fract(kb)-.5-vec2(ac-.5,ac2-.5)*.22;float pt=(ac2-.5)*2.4;qb=mat2(cos(pt),-sin(pt),sin(pt),cos(pt))*(qb*vec2(1.3,1.));
+        float ada=step(ac,serat*mix(1.15*smoothstep(5.2,.6,vO.y),.42,aduk)),jb=length(qb*vec2(1.,1.35));
+        vec3 wb=mix(vec3(.17,.27,.04),vec3(.36,.48,.12),smoothstep(-.35,.35,qb.y));wb=mix(wb,vec3(.80,.80,.58),smoothstep(.10,.06,length(qb*vec2(.8,2.2))));
+        isi=mix(isi,isi*.72,ada*smoothstep(.56,.40,jb));isi=mix(isi,wb,ada*smoothstep(.44,.38,jb));
         float leleh=(fb(vec3(vO.x,vO.y*.3,vO.z)*1.1)-.5)*3.4+(n3(vec3(vO.x*3.4,vO.y*.9,vO.z*3.4))-.5)*1.1;
         float d=santan-dalam+leleh*min(1.,santan);
         float lapis=(smoothstep(-1.,.1,d)*.4+smoothstep(-.25,.35,d)*.6)*step(.02,santan);

@@ -9,7 +9,7 @@ window.NORMAN = {
   },
 
   // Nomor WhatsApp untuk pesanan. Contoh: '081234567890'
-  whatsapp: '',
+  whatsapp: '081220743606',
 
   // Tautan toko di ShopeeFood. Contoh: 'https://shopee.co.id/...'
   shopeefood: '',

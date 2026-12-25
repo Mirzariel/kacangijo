@@ -33,6 +33,11 @@ for (const e of $$('[data-harga]')) e.textContent = rupiah(harga(e.dataset.harga
 const murah = Math.min(...['langsung', 'shopeefood'].map(harga).filter(Boolean))
 for (const e of $$('[data-mulai]')) e.textContent = Number.isFinite(murah) ? 'Mulai ' + rupiah(murah) : 'Menyusul'
 
+/* Nomor di bawah tombol pesan ikut isi.js. Pesannya langsung terisi. */
+const SAPA = 'Halo, aku mau pesan minuman kacang ijo dong'
+const nomor = $('[data-nomor] a')
+if (nomor && wa) { nomor.href = `https://wa.me/${wa}?text=${encodeURIComponent(SAPA)}`; nomor.textContent = ('0' + wa.slice(2)).replace(/(\d{4})(\d{4})(\d+)/, '$1-$2-$3') }
+
 const nota = $('.nota')
 if (nota) {
   let jalur = 'langsung', n = 1
@@ -47,9 +52,10 @@ if (nota) {
       ? [satu && 'Total belum termasuk ongkir.', jam && `Buka ${jam}.`].filter(Boolean).join(' ')
       : (jalur === 'langsung' ? 'Pemesanan langsung' : 'Toko ShopeeFood') + ' belum dibuka. Harganya sudah bisa kamu lihat di sini.'
     aksi.hidden = !buka; aksi.target = '_blank'; aksi.rel = 'noopener'
-    aksi.textContent = jalur === 'langsung' ? 'Pesan lewat WhatsApp' : 'Buka di ShopeeFood'
+    $('[data-nomor]').hidden = jalur !== 'langsung' || !wa
+    aksi.textContent = jalur === 'langsung' ? 'Pesan via WhatsApp' : 'Buka di ShopeeFood'
     if (buka) aksi.href = jalur === 'langsung'
-      ? `https://wa.me/${wa}?text=${encodeURIComponent(`Halo Norman, saya mau pesan:\n${n} x Norman Alus${satu ? `\nTotal ${rupiah(satu * n)}` : ''}\n\nNama:\nAlamat:`)}` : shopee
+      ? `https://wa.me/${wa}?text=${encodeURIComponent(`${SAPA}\n\nJumlah: ${n} botol${satu ? `\nTotal ${rupiah(satu * n)}` : ''}\n\nNama:\nAlamat:`)}` : shopee
   }
   $$('[data-jalur]').forEach(b => b.addEventListener('click', () => { jalur = b.dataset.jalur; $$('[data-jalur]').forEach(x => x.setAttribute('aria-pressed', x === b)); isi() }))
   $$('[data-d]').forEach(b => b.addEventListener('click', () => { n = Math.max(1, Math.min(99, n + Number(b.dataset.d))); isi() }))
