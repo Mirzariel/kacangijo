@@ -13,7 +13,7 @@ Yang dijual sekarang baru Norman Alus. Harga Utuh dan ketan tetap ada di `isi.js
 ## Isi
 | Berkas | Isinya |
 | --- | --- |
-| `index.html`, `beranda.css` | Beranda yang digulir biasa, lima bagian berwarna. Warna tiap bagian ada di atribut `data-dinding`, `data-lantai`, dan `style` pada `<section>` |
+| `index.html`, `beranda.css` | Beranda yang digulir biasa, enam bagian berwarna. Warna tiap bagian ada di atribut `data-dinding`, `data-lantai`, dan `style` pada `<section>` |
 | `alus/` | Halaman produk Norman Alus |
 | `cara-membuat/` | Resep dengan pengatur jumlah botol dan timer |
 | `tanya-jawab/` | Pertanyaan soal bahan, daya simpan, harga, privasi |

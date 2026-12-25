@@ -10,7 +10,7 @@ import { alatBotol, jepit, halus, campur } from './botol.js'
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)]
 const akar = document.documentElement, tenang = matchMedia('(prefers-reduced-motion: reduce)'), uji = new URLSearchParams(location.search).has('uji')
 const pental = t => { t = jepit(t); return t === 0 || t === 1 ? t : 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2 }
-const ruang = $$('.ruang'), bahan = $$('[data-bahan]')
+const ruang = ['beranda', 'isi', 'proses', 'pesan', 'tanya', 'untung'].map(x => document.getElementById(x)), bahan = $$('[data-bahan]')
 
 try { mulai() } catch (e) { console.warn(e); akar.classList.add('datar') }
 
@@ -215,6 +215,18 @@ function mulai() {
     } }
   })
   $$('#tanya details').forEach(d => d.addEventListener('toggle', () => { mauCondong = $('#tanya details[open]') ? .13 : 0; if (d.open) S[4].utama.lsx += 5 }))
+
+  ruangBaru(g => {   // Keuntungan: dikocok, dibuka, lalu mulai lagi
+    const utama = botol(); g.add(utama.g)
+    tabung(6.6, 1.6, W.merah, 0, 0, 0, g); tabung(4.6, 1.4, W.kuning, 0, 1.6, 0, g); lengkung(17, 23.5, 2.4, 2.4, W.biru, 0, 0, -9, g); lengkung(11.4, 19.5, 1.8, 2.4, W.pink, 0, 0, -6.6, g)
+    const n = 34, awan = kacang(n, () => {}, g), b = new Object3D(), A = Array.from({ length: n }, (_, i) => [i / n * 6.283, 7.6 + acak() * 2.2, acak() * 6.283, .5 + acak() * .7])
+    return { utama, kotak: [20.5, 27.5, 11.2], lampu: [26, 38, '#fff3dc'], gerak(m, dt, t, h1) {
+      const diam = tenang.matches, c = diam ? 0 : t % 10, kocok = halus(1, 1.4, c) * (1 - halus(2.9, 3.4, c)), a = t * .32
+      A.forEach(([s, j, f, k], i) => { const x = s + a; b.position.set(Math.cos(x) * j, 10 + Math.sin(x) * 3.4 + Math.sin(t * 1.4 + f) * k, Math.sin(x) * j * .8); b.rotation.set(f + t * k, s, f); b.scale.setScalar(1.25); b.updateMatrix(); awan.setMatrixAt(i, b.matrix) }); awan.instanceMatrix.needsUpdate = true
+      utama.aduk = halus(1.2, 3.2, c) * (1 - halus(7.4, 9.8, c))
+      langkah(utama, dt, t, { x: 0, kx: 0, jauh: 99, hadap: h1, kocok, buka: halus(3.9, 4.6, c) * (1 - halus(6.4, 7.1, c)) }); taruh(utama, 0, 3, 0)
+    } }
+  })
 
   /* Bidang gambar: satu kanvas per bagian. Di HP, bagian proses memakai satu kanvas kecil per langkah. */
   const bidang = ruang.map((q, i) => ({ c: $(':scope > canvas', q), s: i, set: $('.set', q) }))

@@ -80,10 +80,10 @@ dt{color:var(--redup);font-size:16px}.fakta dd{font-weight:600}
 .kaki{background:var(--tinta);color:var(--krem);padding:72px 0 28px}
 .kaki :focus-visible{outline-color:var(--kuning)}
 .kaki-atas{display:grid;grid-template-columns:2.4fr 1.1fr 1.1fr 1.5fr 1.3fr;gap:40px 32px}
-.kaki-merek img{width:168px}.kaki-merek p{margin-top:18px;max-width:24ch}
+.kaki-merek img{width:168px}.kaki-merek p{margin-top:20px;max-width:12em;font:400 27px/1.12 Tebal,Impact,sans-serif}
 .kaki h2{font:600 16px/1.3 Badan,system-ui,sans-serif}
 .kaki ul,.kaki address{margin-top:12px;font-style:normal}
-.kaki :is(li,address,.kaki-merek p,[data-jam]){color:#cfc6bf}
+.kaki :is(li,address,[data-jam]){color:#cfc6bf}
 .kaki li:not(:has(a)){padding:5px 0}.kaki li a{display:inline-block;padding:5px 0;text-decoration:none}.kaki li a:hover{color:#fff;text-decoration:underline}
 .kaki [data-jam]{margin-top:8px}
 .kaki-bawah{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:64px;padding-top:22px;border-top:1px solid #4a403b;font-size:15px;color:#cfc6bf}
