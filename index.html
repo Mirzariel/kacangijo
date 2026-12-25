@@ -5,7 +5,7 @@
 <title>Norman, minuman kacang ijo dalam botol</title>
 <meta name="description" content="Norman Alus, minuman kacang hijau yang disaring tanpa ampas. Isi 220 ml, dibuat di Limo, Depok.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ff5429">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://kacangijo.vercel.app/">
 <meta property="og:site_name" content="Norman">
 <meta property="og:title" content="Norman, minuman kacang ijo dalam botol">
@@ -20,34 +20,43 @@
 </head>
 <body>
 <a class="lompat" href="#konten">Langsung ke isi</a>
-<canvas id="panggung" aria-hidden="true"></canvas>
-<header class="atas"><div class="wadah">
-  <a class="logo" href="#beranda" data-ke="beranda"><img src="assets/norman-krem.svg" alt="Norman, ke beranda" width="560" height="150"></a>
-  <nav class="menu" aria-label="Bagian"><a href="#beranda" data-ke="beranda">Beranda</a><a href="#isi" data-ke="isi">Isi</a><a href="#proses" data-ke="proses">Proses</a><a href="#pesan" data-ke="pesan">Pesan</a><a href="#tanya" data-ke="tanya">Tanya</a></nav>
-  <a class="tombol pesan-atas" href="#pesan" data-ke="pesan">Pesan Alus</a>
-</div></header>
+<header class="atas">
+  <div class="wadah">
+    <a class="logo" href="./"><img src="assets/norman-krem.svg" alt="Norman, ke beranda" width="560" height="150"></a>
+    <button type="button" class="buka-menu" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+    <nav id="menu" aria-label="Utama">
+      <a href="alus/">Norman Alus</a>
+      <a href="#proses">Proses</a>
+      <a href="cara-membuat/">Resep</a>
+      <a href="tanya-jawab/">Tanya jawab</a>
+      <a class="tombol" href="#pesan">Pesan</a>
+    </nav>
+  </div>
+</header>
 <main id="konten">
-<section id="beranda" class="ruang" data-nama="Beranda" data-dinding="#ff5429" data-lantai="#e2481d" data-teks="#17110f" style="--dinding:#ff5429;--lantai:#e2481d;--teks:#17110f"><div class="kata">
-  <h1 tabindex="-1">Kacang ijo, tapi sekarang tinggal diminum.</h1>
+<section id="beranda" class="ruang" data-dinding="#ff5429" data-lantai="#e2481d" style="--dinding:#ff5429;--lantai:#e2481d;--teks:#17110f"><canvas role="img" aria-label="Botol Norman Alus dengan lapisan santan di atasnya"></canvas><div class="wadah">
+<div class="kata">
+  <h1>Kacang ijo, tapi sekarang tinggal diminum.</h1>
   <p>Norman Alus direbus, diblender, lalu disaring sampai tanpa ampas. Isi 220 ml, dibuat di Limo, Depok.</p>
-  <p class="aksi"><a class="tombol" href="#pesan" data-ke="pesan">Pesan Alus</a><a class="tombol garis" href="#isi" data-ke="isi">Lihat isinya</a></p>
-  <img class="diam" src="assets/botol-alus.webp" alt="Botol Norman Alus dengan lapisan santan di atasnya" width="620" height="1000">
+  <p class="aksi"><a class="tombol" href="#pesan">Pesan Alus</a><a class="tombol garis" href="alus/">Lihat produknya</a></p>
+</div><div class="set"></div>
 </div></section>
-<section id="isi" class="ruang" data-nama="Isi" data-dinding="#2f55d4" data-lantai="#2342ad" data-teks="#fffaf0" style="--dinding:#2f55d4;--lantai:#2342ad;--teks:#fffaf0"><div class="kata">
-  <h2 tabindex="-1">Lima bahan, itu saja</h2>
+<section id="isi" class="ruang kanan" data-dinding="#2f55d4" data-lantai="#2342ad" style="--dinding:#2f55d4;--lantai:#2342ad;--teks:#fffaf0"><canvas aria-hidden="true"></canvas><div class="wadah">
+<div class="set"></div><div class="kata">
+  <h2>Lima bahan, itu saja</h2>
   <p>Yang tertulis di stiker, itu yang ada di botol. Dan ya, ada gulanya.</p>
-  <div class="pilihan" role="group" aria-label="Bahan"><button type="button" data-bahan data-ket="Untuk merebus dan memblender kacangnya." aria-pressed="false">Air</button><button type="button" data-bahan data-ket="Direbus sampai hancur saat dipijat." aria-pressed="false">Kacang hijau</button><button type="button" data-bahan data-ket="Dituang terakhir, jadi lapisan di atas." aria-pressed="false">Santan instan</button><button type="button" data-bahan data-ket="Dimasukkan setelah disaring, lalu dimasak." aria-pressed="false">Gula pasir</button><button type="button" data-bahan data-ket="Masuk ke minuman dan santannya." aria-pressed="false">Garam</button></div>
-  <p class="ket" id="ketBahan" aria-live="polite">Air untuk merebus, kacang hijau, santan yang dituang terakhir, gula pasir, dan garam.</p>
-  <p class="aksi"><button type="button" class="tombol" data-stiker>Lihat stikernya</button><a class="tombol garis" href="alus/">Detail produk</a></p>
+  <ul class="bahan"><li data-bahan><b>Air</b><span>untuk merebus dan memblender kacangnya</span></li><li data-bahan><b>Kacang hijau</b><span>direbus sampai hancur saat dipijat</span></li><li data-bahan><b>Santan instan</b><span>dituang terakhir, jadi lapisan di atas</span></li><li data-bahan><b>Gula pasir</b><span>dimasukkan setelah disaring, lalu dimasak</span></li><li data-bahan><b>Garam</b><span>masuk ke minuman dan santannya</span></li></ul>
+  <p class="aksi"><a class="tombol" href="alus/#komposisi">Detail produk</a></p>
+</div>
 </div></section>
-<section id="proses" class="ruang" data-nama="Proses" data-dinding="#ffc62e" data-lantai="#eeae14" data-teks="#17110f" style="--dinding:#ffc62e;--lantai:#eeae14;--teks:#17110f"><div class="kata">
-  <h2 tabindex="-1">Dari biji sampai botol</h2>
-  <div class="tahap" role="group" aria-label="Langkah"><button type="button" data-tahap data-judul="Direbus" data-ket="Kacang hijau dicuci, lalu direbus sampai empuk." aria-pressed="false" aria-label="Langkah 1, Direbus">1</button><button type="button" data-tahap data-judul="Diblender dan disaring" data-ket="Diblender dengan air rebusannya, lalu disaring dua kali dengan kain." aria-pressed="false" aria-label="Langkah 2, Diblender dan disaring">2</button><button type="button" data-tahap data-judul="Didinginkan, lalu diisi" data-ket="Dingin dulu di atas es, baru masuk ke botol baru." aria-pressed="false" aria-label="Langkah 3, Didinginkan, lalu diisi">3</button><button type="button" data-tahap data-judul="Santan paling akhir" data-ket="Dituang pelan supaya tetap di atas, lalu botolnya ditutup." aria-pressed="false" aria-label="Langkah 4, Santan paling akhir">4</button></div>
-  <div class="ket"><h3 id="judulTahap">Direbus, diblender, disaring</h3><p id="ketTahap">Lalu didinginkan, diisi ke botol, dan ditutup santan.</p></div>
-  <p class="aksi"><button type="button" class="tombol" id="jeda">Putar</button><a class="tombol garis" href="cara-membuat/">Resep lengkap</a></p>
+<section id="proses" class="ruang" data-dinding="#ffc62e" data-lantai="#eeae14" style="--dinding:#ffc62e;--lantai:#eeae14;--teks:#17110f"><canvas aria-hidden="true"></canvas><div class="wadah">
+<div class="kepala"><h2>Dari biji sampai botol</h2><a class="tombol garis" href="cara-membuat/">Resep lengkap</a></div>
+<div class="set"></div>
+<ol><li><canvas aria-hidden="true"></canvas><div><h3>1. Direbus</h3><p>Kacang hijau dicuci, lalu direbus sampai empuk.</p></div></li><li><canvas aria-hidden="true"></canvas><div><h3>2. Diblender dan disaring</h3><p>Diblender dengan air rebusannya, lalu disaring dua kali dengan kain.</p></div></li><li><canvas aria-hidden="true"></canvas><div><h3>3. Didinginkan, lalu diisi</h3><p>Dingin dulu di atas es, baru masuk ke botol baru.</p></div></li><li><canvas aria-hidden="true"></canvas><div><h3>4. Santan paling akhir</h3><p>Dituang pelan supaya tetap di atas, lalu botolnya ditutup.</p></div></li></ol>
 </div></section>
-<section id="pesan" class="ruang" data-nama="Pesan" data-dinding="#ff9dbb" data-lantai="#f27fa5" data-teks="#17110f" style="--dinding:#ff9dbb;--lantai:#f27fa5;--teks:#17110f"><div class="kata">
-  <h2 tabindex="-1">Pesan Norman Alus</h2>
+<section id="pesan" class="ruang" data-dinding="#ff9dbb" data-lantai="#f27fa5" style="--dinding:#ff9dbb;--lantai:#f27fa5;--teks:#17110f"><canvas aria-hidden="true"></canvas><div class="wadah">
+<div class="kata">
+  <h2>Pesan Norman Alus</h2>
   <div class="nota">
     <div class="jalur" role="group" aria-label="Cara pesan" hidden><button type="button" data-jalur="langsung" aria-pressed="true">Pesan langsung</button><button type="button" data-jalur="shopeefood" aria-pressed="false">ShopeeFood</button></div>
     <div class="baris"><span><b>Norman Alus</b><small>Isi 220 ml</small></span><span data-satuan>Rp12.000 langsung, Rp16.000 di ShopeeFood</span></div>
@@ -56,9 +65,11 @@
     <a class="tombol lebar" data-aksi hidden></a>
   </div>
   <p class="status" data-status role="status"></p>
+</div><div class="set"></div>
 </div></section>
-<section id="tanya" class="ruang" data-nama="Tanya" data-dinding="#1f6b45" data-lantai="#175637" data-teks="#fffaf0" style="--dinding:#1f6b45;--lantai:#175637;--teks:#fffaf0"><div class="kata">
-  <h2 tabindex="-1">Sebelum kamu pesan</h2>
+<section id="tanya" class="ruang kanan" data-dinding="#1f6b45" data-lantai="#175637" style="--dinding:#1f6b45;--lantai:#175637;--teks:#fffaf0"><canvas aria-hidden="true"></canvas><div class="wadah">
+<div class="set"></div><div class="kata">
+  <h2>Sebelum kamu pesan</h2>
   <div class="tanya">
     <details name="tanya"><summary>Kenapa ada lapisan putih di atas?</summary><p>Itu santan, dituang paling akhir. Kocok dulu supaya rata. Kalau sudah tercampur waktu sampai, itu wajar karena botolnya bergerak di jalan.</p></details>
     <details name="tanya"><summary>Berapa lama tahannya?</summary><p>Simpan di kulkas dan habiskan di hari yang sama. Tanggal pembuatannya ditulis di stiker botol.</p></details>
@@ -67,20 +78,14 @@
     <details name="tanya"><summary>Ada varian lain?</summary><p>Sekarang kami mulai dari Alus dulu. Norman Utuh, yang diblender tanpa disaring, menyusul.</p></details>
     <details name="tanya"><summary>Website ini menyimpan data saya?</summary><p>Tidak ada akun, formulir, atau iklan di sini. Pesanan lewat WhatsApp atau ShopeeFood mengikuti aturan aplikasi tersebut.</p></details>
   </div>
+</div>
 </div></section>
 </main>
-<div class="navigasi">
-  <div class="arah"><span class="hitung" aria-hidden="true">1 / 5</span><button type="button" class="balik" data-ke="beranda" aria-label="Bagian sebelumnya">&lsaquo;</button><button type="button" class="lanjut" data-ke="isi">Lanjut: Isi</button></div>
-  <nav class="tab" aria-label="Bagian, menu bawah"><a href="#beranda" data-ke="beranda">Beranda</a><a href="#isi" data-ke="isi">Isi</a><a href="#proses" data-ke="proses">Proses</a><a href="#pesan" data-ke="pesan">Pesan</a><a href="#tanya" data-ke="tanya">Tanya</a></nav>
-  <footer class="strip"><p>&copy; 2026 Norman<span>Dapur di Limo, Depok</span></p><p class="strip-tautan"><a href="cara-membuat/">Resep</a><a href="tanya-jawab/">Tanya jawab</a><a href="tanya-jawab/#data">Privasi</a></p><button type="button" data-info>Info lengkap</button></footer>
-</div>
-<div class="tirai" aria-hidden="true" hidden><svg class="depan" viewBox="0 0 240 1000" preserveAspectRatio="none"><path d="M-9 0H110C84 110 96 220 118 300 148 384 214 440 224 482 229 516 178 520 164 536 150 556 200 566 205 592 208 611 175 613 178 626 205 633 208 666 190 681 164 696 159 712 168 742 180 802 130 862 110 1000H-9Z"/><path class="tinta" d="M110 0C84 110 96 220 118 300 148 384 214 440 224 482 229 516 178 520 164 536 150 556 200 566 205 592 208 611 175 613 178 626 205 633 208 666 190 681 164 696 159 712 168 742 180 802 130 862 110 1000"/></svg><svg class="belakang" viewBox="0 0 240 1000" preserveAspectRatio="none"><path d="M-9 0H110C84 110 96 220 118 300 148 384 214 440 224 482 229 516 178 520 164 536 150 556 200 566 205 592 208 611 175 613 178 626 205 633 208 666 190 681 164 696 159 712 168 742 180 802 130 862 110 1000H-9Z"/><path class="tinta" d="M110 0C84 110 96 220 118 300 148 384 214 440 224 482 229 516 178 520 164 536 150 556 200 566 205 592 208 611 175 613 178 626 205 633 208 666 190 681 164 696 159 712 168 742 180 802 130 862 110 1000"/></svg></div>
-<p id="kabar" class="sembunyi" role="status"></p>
-<dialog id="info" class="kaki" aria-label="Info lengkap Norman"><div class="wadah">
-    <button type="button" class="tutup">Tutup</button>
+<footer class="kaki">
+  <div class="wadah">
     <div class="kaki-atas">
       <div class="kaki-merek">
-        <a href="#beranda" data-ke="beranda"><img src="assets/norman-krem.svg" alt="Norman, ke beranda" width="560" height="150" loading="lazy"></a>
+        <a href="./"><img src="assets/norman-krem.svg" alt="Norman, ke beranda" width="560" height="150" loading="lazy"></a>
         <p>Kacang ijo, tapi sekarang tinggal diminum.</p>
       </div>
       <nav aria-label="Produk"><h2>Produk</h2><ul>
@@ -89,13 +94,13 @@
         <li><a href="alus/#simpan">Cara simpan</a></li>
       </ul></nav>
       <nav aria-label="Informasi"><h2>Informasi</h2><ul>
-        <li><a href="#proses" data-ke="proses">Proses</a></li>
+        <li><a href="#proses">Proses</a></li>
         <li><a href="cara-membuat/">Resep</a></li>
         <li><a href="tanya-jawab/">Tanya jawab</a></li>
         <li><a href="tanya-jawab/#data">Privasi</a></li>
       </ul></nav>
       <div><h2>Pesan</h2><ul data-kontak>
-        <li><a href="#pesan" data-ke="pesan">Pesan Norman Alus</a></li>
+        <li><a href="#pesan">Pesan Norman Alus</a></li>
         <li><span data-harga="langsung">Rp12.000</span> langsung</li>
         <li><span data-harga="shopeefood">Rp16.000</span> di ShopeeFood</li>
       </ul></div>
@@ -104,9 +109,11 @@
     <div class="kaki-bawah">
       <p>&copy; 2026 Norman</p>
       <p>Botol di website ini gambar 3D. Warna aslinya bisa sedikit berbeda.</p>
+      <button type="button" data-jeda hidden>Jeda animasi</button>
+      <a href="#konten">Kembali ke atas</a>
     </div>
-</div></dialog>
-<dialog id="stiker" aria-label="Stiker Norman Alus"><img src="assets/stiker-alus.webp" alt="Stiker Norman Alus. Disaring, tanpa ampas. Isi bersih 220 ml. Komposisi: air, kacang hijau, santan instan, gula pasir, garam. Kocok sebelum diminum. Simpan dingin, habiskan di hari yang sama. Dibuat di Limo, Depok." width="1000" height="1200" loading="lazy"><button type="button" class="tutup">Tutup</button></dialog>
+  </div>
+</footer>
 <script src="isi.js"></script>
 <script src="situs.js"></script>
 <script src="ruang.js"></script>

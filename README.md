@@ -13,7 +13,7 @@ Yang dijual sekarang baru Norman Alus. Harga Utuh dan ketan tetap ada di `isi.js
 ## Isi
 | Berkas | Isinya |
 | --- | --- |
-| `index.html`, `beranda.css` | Beranda satu layar: lima ruang (Beranda, Isi, Proses, Pesan, Tanya). Warna tiap ruang ada di atribut `data-dinding`, `data-lantai`, `data-teks` |
+| `index.html`, `beranda.css` | Beranda yang digulir biasa, lima bagian berwarna. Warna tiap bagian ada di atribut `data-dinding`, `data-lantai`, dan `style` pada `<section>` |
 | `alus/` | Halaman produk Norman Alus |
 | `cara-membuat/` | Resep dengan pengatur jumlah botol dan timer |
 | `tanya-jawab/` | Pertanyaan soal bahan, daya simpan, harga, privasi |
@@ -25,4 +25,4 @@ Yang dijual sekarang baru Norman Alus. Harga Utuh dan ketan tetap ada di `isi.js
 | `banding/` | Website pembanding Muda dan Elegan |
 | `rencana-bubur/` | Presentasi rencana awal |
 
-Kepala dan footer ditulis langsung di tiap halaman. Footer lengkap beranda ada di dalam `<dialog id="info">`. Kalau mengubah salah satunya, ubah di semua halaman.
+Kepala dan footer ditulis langsung di tiap halaman. Kalau mengubah salah satunya, ubah di semua halaman.
