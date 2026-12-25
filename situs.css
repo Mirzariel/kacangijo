@@ -107,4 +107,4 @@ dt{color:var(--redup);font-size:16px}.fakta dd{font-weight:600}
 .rinci{background:var(--kuning)}.rinci dl div{border-color:#17110f33}.rinci dt{color:#4a3a10}.rinci+.ragu{padding-top:88px}
 .atas .tombol,.logo{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.atas .tombol:hover,.logo:hover{transform:translateY(-2px)}
 @media(max-width:760px){.rinci+.ragu{padding-top:56px}}
-@media(max-width:760px){.produk .kata{padding-bottom:36px}}
+@media(max-width:760px){.produk .wadah{grid-template-columns:1fr;gap:0}.produk .kata{padding-bottom:36px}}
