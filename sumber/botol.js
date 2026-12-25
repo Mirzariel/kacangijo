@@ -90,7 +90,7 @@ export function alatBotol(r, adegan, minta) {
         /* Kunyah: kacang rebus utuh, mengendap di dasar, menyebar kalau dikocok */
         vec2 kb=vec2(atan(vO.z,vO.x)*2.5/.78,vO.y/.56);float brs=floor(kb.y);kb.x+=.5*mod(brs,2.);vec2 kl=vec2(floor(kb.x),brs);
         float ac=h3(vec3(kl,3.)),ac2=h3(vec3(kl,11.));vec2 qb=fract(kb)-.5-vec2(ac-.5,ac2-.5)*.22;float pt=(ac2-.5)*2.4;qb=mat2(cos(pt),-sin(pt),sin(pt),cos(pt))*(qb*vec2(1.3,1.));
-        float ada=step(ac,bulir*mix(1.2*smoothstep(8.2,2.,vO.y),.5,aduk)),jb=length(qb*vec2(1.,1.35));
+        float ada=step(ac,bulir*mix(1.2*smoothstep(8.2,2.,vO.y),.9*smoothstep(12.,1.,vO.y),aduk)),jb=length(qb*vec2(1.,1.35));
         vec3 wb=mix(vec3(.17,.27,.04),vec3(.36,.48,.12),smoothstep(-.35,.35,qb.y));wb=mix(wb,vec3(.80,.80,.58),smoothstep(.10,.06,length(qb*vec2(.8,2.2))));
         isi=mix(isi,isi*.72,ada*smoothstep(.56,.40,jb));isi=mix(isi,wb,ada*smoothstep(.44,.38,jb));
         float leleh=(fb(vec3(vO.x,vO.y*.3,vO.z)*1.1)-.5)*3.4+(n3(vec3(vO.x*3.4,vO.y*.9,vO.z*3.4))-.5)*1.1;
@@ -157,7 +157,7 @@ export function alatBotol(r, adegan, minta) {
     o.lsx += (-o.sx * 130 - o.lsx * 3.2 - o.lm * 9 + Math.sin(t * 29) * 90 * g) * dt; o.sx = jepit(o.sx + o.lsx * dt, -.5, .5)
     o.lsz += (-o.sz * 110 - o.lsz * 3 + Math.cos(t * 23) * 80 * g + o.laju * 1.5) * dt; o.sz = jepit(o.sz + o.lsz * dt, -.35, .35)
     const isi = q.isi ?? 1, buka = q.buka || 0
-    o.tutup.position.set(buka * 4.2, -8 + buka * 4.6, 0); o.tutup.rotation.set(0, buka * 9, -buka * .7)
+    o.tutup.position.set(buka * 4.2 * (q.tegak ? 0 : 1), -8 + buka * 4.6, 0); o.tutup.rotation.set(0, buka * 9, -buka * (q.tegak ? .25 : .7))
     nor.set(-o.sx, 1, -o.sz).normalize(); o.badan.updateWorldMatrix(true, true)
     o.u.titik.value.copy(V.set(0, .12 + isi * (ISI - .12) - 8, 0)).applyMatrix4(o.badan.matrixWorld); if (isi < .02) o.u.titik.value.y -= 30
     o.u.arah.value.copy(nor); o.u.santan.value = 2.12 * (q.santan ?? 1); o.u.aduk.value = o.aduk; o.u.putar.value = o.aduk * 9

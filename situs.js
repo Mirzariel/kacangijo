@@ -22,6 +22,7 @@ if (wa.length < 10) wa = ''
 const shopee = /^https:\/\//.test(shopeefood) ? shopeefood : ''
 
 /* Kontak hanya tampil kalau sudah diisi */
+if (shopee) for (const e of $$('[data-segera]')) e.remove()
 const kontak = $('[data-kontak]')
 for (const [url, teks] of [[wa && 'https://wa.me/' + wa, 'WhatsApp'], [shopee, 'ShopeeFood']]) if (url) {
   const li = document.createElement('li'), a = document.createElement('a')
@@ -55,7 +56,7 @@ if (nota) {
     $('[data-nomor]').hidden = jalur !== 'langsung' || !wa
     aksi.textContent = jalur === 'langsung' ? 'Pesan via WhatsApp' : 'Buka di ShopeeFood'
     if (buka) aksi.href = jalur === 'langsung'
-      ? `https://wa.me/${wa}?text=${encodeURIComponent(`${SAPA}\n\nJumlah: ${n} botol${satu ? `\nTotal ${rupiah(satu * n)}` : ''}\n\nNama:\nAlamat:`)}` : shopee
+      ? `https://wa.me/${wa}?text=${encodeURIComponent(`${SAPA}\n\nNorman Teguk: ${n} botol${satu ? `\nTotal ${rupiah(satu * n)}` : ''}\n\nNama:\nAlamat:`)}` : shopee
   }
   $$('[data-jalur]').forEach(b => b.addEventListener('click', () => { jalur = b.dataset.jalur; $$('[data-jalur]').forEach(x => x.setAttribute('aria-pressed', x === b)); isi() }))
   $$('[data-d]').forEach(b => b.addEventListener('click', () => { n = Math.max(1, Math.min(99, n + Number(b.dataset.d))); isi() }))

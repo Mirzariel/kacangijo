@@ -245,7 +245,7 @@ function mulai() {
       A.forEach(([s, j, f, k], i) => { const x = s + a; b.position.set(Math.cos(x) * j, 10 + Math.sin(x) * 3.4 + Math.sin(t * 1.4 + f) * k, Math.sin(x) * j * .8); b.rotation.set(f + t * k, s, f); b.scale.setScalar(1.25); b.updateMatrix(); awan.setMatrixAt(i, b.matrix) }); awan.instanceMatrix.needsUpdate = true
       ;[utama, ...lain].forEach((o, i) => {
         const c = diam ? 0 : (t + i * 3.33) % 10, sisi = i - 1; o.aduk = halus(1.2, 3.2, c) * (1 - halus(7.4, 9.8, c))
-        langkah(o, dt, t, { x: sisi * 5.8, kx: 0, jauh: 99, hadap: h1 - sisi * .1, kocok: halus(1, 1.4, c) * (1 - halus(2.9, 3.4, c)) * .7, buka: halus(3.9, 4.6, c) * (1 - halus(6.4, 7.1, c)) * .8 }); taruh(o, 0, 3 + halus(.7, 1, c) * (1 - halus(3.2, 3.7, c)) * 1.6, sisi ? 0 : 1.4)
+        langkah(o, dt, t, { tegak: true, x: sisi * 5.8, kx: 0, jauh: 99, hadap: h1 - sisi * .1, kocok: halus(1, 1.4, c) * (1 - halus(2.9, 3.4, c)) * .7, buka: halus(3.9, 4.6, c) * (1 - halus(6.4, 7.1, c)) * .8 }); taruh(o, 0, 3 + halus(.7, 1, c) * (1 - halus(3.2, 3.7, c)) * 1.6, sisi ? 0 : 1.4)
       })
     } }
   })
