@@ -1,0 +1,32 @@
+[
+  {
+    "id": "teguk",
+    "nama": "Teguk",
+    "latar": "#8fd4ff",
+    "cara": "diblender lalu disaring",
+    "besar": "Diblender, lalu disaring.",
+    "cerita": "Kacang hijau yang diminum, bukan disendok. Direbus, diblender, lalu disaring dua kali. Lembut sampai habis, tanpa ampas.",
+    "komposisi": "Air, kacang hijau, santan instan, gula pasir, garam",
+    "proses": "Direbus, diblender, disaring dua kali"
+  },
+  {
+    "id": "seruput",
+    "nama": "Seruput",
+    "latar": "#ffc810",
+    "cara": "diblender tanpa disaring",
+    "besar": "Diblender, tidak disaring.",
+    "cerita": "Kacangnya diblender dan semuanya ikut masuk botol. Jadinya tebal kayak bubur halus, tanpa kacang utuh. Seruput pelan-pelan aja.",
+    "komposisi": "Air, santan instan, kacang hijau, gula pasir, garam",
+    "proses": "Direbus, diblender, tidak disaring"
+  },
+  {
+    "id": "kunyah",
+    "nama": "Kunyah",
+    "latar": "#ff86b2",
+    "cara": "direbus, tidak diblender",
+    "besar": "Direbus, tidak diblender.",
+    "cerita": "Kacangnya masih ada, jadi diminum sambil dikunyah. Kacangnya mengendap di bawah, jadi kocok dulu.",
+    "komposisi": "Air, santan instan, kacang hijau, gula pasir, garam",
+    "proses": "Direbus, tidak diblender"
+  }
+]

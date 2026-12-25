@@ -1,0 +1,34 @@
+<!--
+{"gaya": [], "skrip": ["produk"]}
+-->
+<section class="produk p-{{id}}"><div class="wadah">
+  <div class="panggung" data-botol="{{id}}" data-latar="{{latar}}"><img src="/assets/botol-{{id}}.webp" alt="Botol {{nama}} dengan lapisan santan di atasnya" width="620" height="1000"></div>
+  <div class="kata">
+    <h1>{{nama}}</h1>
+    <p class="besar">{{besar}}</p>
+    <p>{{cerita}}</p>
+    <dl class="harga"><div><dt>Pesan langsung</dt><dd data-harga="langsung" data-varian="{{id}}">Rp12.000</dd></div><div><dt>ShopeeFood<span data-belum-buka> (belum buka)</span></dt><dd data-harga="shopeefood" data-varian="{{id}}">Rp16.000</dd></div></dl>
+    <p class="aksi"><a class="tombol" href="/?varian={{id}}#pesan">Pesan {{nama}}</a><a class="tombol garis" href="/#varian">Lihat yang lain</a></p>
+    <div class="jalur" role="group" aria-label="Tampilan botol" hidden><button type="button" data-kocok="0" aria-pressed="true">Belum dikocok</button><button type="button" data-kocok="1" aria-pressed="false">Sudah dikocok</button></div>
+  </div>
+</div></section>
+<section class="rinci"><div class="wadah dua">
+  <h2>Detail produk</h2>
+  <dl>
+    <div id="komposisi"><dt>Komposisi</dt><dd>{{komposisi}}</dd></div>
+    <div><dt>Isi bersih</dt><dd>220 ml</dd></div>
+    <div><dt>Proses</dt><dd>{{proses}}</dd></div>
+    <div id="simpan"><dt>Cara simpan</dt><dd>Simpan di kulkas, habiskan di hari yang sama</dd></div>
+    <div><dt>Cara minum</dt><dd>Kocok dulu supaya santannya rata</dd></div>
+    <div><dt>Tanggal dibuat</dt><dd>Ditulis di stiker botol</dd></div>
+    <div><dt>Dibuat di</dt><dd>Limo, Kota Depok</dd></div>
+  </dl>
+</div></section>
+<section class="ragu"><div class="wadah dua">
+  <h2>Tentang {{nama}}</h2>
+  <div class="tanya">
+  <details id="bahan"><summary>Bahannya apa saja?</summary><p>{{bahan}}. Itu seluruh isinya, dan ya, ada gulanya.</p></details>
+  <details id="santan"><summary>Kenapa ada lapisan putih di atas?</summary><p>Itu santan, dituang paling akhir. Kocok dulu supaya rata. Kalau sudah tercampur waktu sampai, itu wajar karena botolnya bergerak di jalan.</p></details>
+  <details id="harga"><summary>Kenapa harga di ShopeeFood berbeda?</summary><p><span data-harga="langsung">Rp12.000</span> kalau pesan langsung dan <span data-harga="shopeefood">Rp16.000</span> di ShopeeFood. Selisihnya untuk menutup potongan dari aplikasi.</p></details>
+</div>
+</div></section>

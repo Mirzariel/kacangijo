@@ -1,28 +1,47 @@
 # Norman
 
-Website minuman kacang ijo Norman, tayang di https://kacangijo.vercel.app. Tanpa proses build: buka `index.html`, atau jalankan `python3 -m http.server`.
+Website minuman kacang ijo Norman, tayang di https://kacangijo.vercel.app. Setiap push ke `main` langsung tayang lewat Vercel.
 
-## Mengisi harga, WhatsApp, dan ShopeeFood
-Ubah `isi.js` saja. Di GitHub: buka berkasnya, klik ikon pensil, isi, lalu Commit changes. Halamannya ikut berubah sebentar kemudian.
+## Ganti harga, WhatsApp, ShopeeFood, atau jam buka
+
+Ubah `isi.js` saja. Di GitHub: buka berkasnya, klik ikon pensil, isi, lalu Commit changes. Tidak perlu build.
 
 - Harga yang kosong tampil sebagai "Harga menyusul".
-- Tombol pesan baru muncul setelah nomor WhatsApp atau tautan ShopeeFood diisi.
+- Tanda "belum buka" di ShopeeFood hilang sendiri setelah tautannya diisi.
 
-Yang bisa dipesan sekarang baru Norman Teguk. Seruput, Kunyah, dan ketan hitam ditampilkan dengan tanda "Menyusul".
+## Ganti teks, tampilan, atau 3D
 
-## Isi
-| Berkas | Isinya |
+Sumbernya di `sumber/`. Berkas HTML, `skrip/`, `gaya/`, dan `sitemap.xml` di folder utama dibuat otomatis, jadi jangan diubah langsung. Butuh Node 22 atau lebih baru.
+
+```sh
+cd sumber
+npm install
+npm run dev      # build, lalu buka http://localhost:5173
+npm run build    # perbarui folder utama
+npm run lint
+npm test         # hitungan harga, takaran, tautan, dan hasil build
+npm run test:browser   # tes di Chromium, sekali saja: npx playwright install chromium
+```
+
+Setelah mengubah `sumber/`, jalankan `npm run build` lalu commit hasilnya juga.
+
+| Folder di `sumber/` | Isinya |
 | --- | --- |
-| `index.html`, `beranda.css` | Beranda yang digulir biasa, bagian-bagiannya berwarna. Warna tiap bagian ada di atribut `data-dinding`, `data-lantai`, dan `style` pada `<section>` |
-| `teguk/`, `seruput/`, `kunyah/` | Halaman produk tiap varian. Alamat lama `alus/` dan `utuh/` dialihkan lewat `vercel.json` |
-| `cara-membuat/` | Resep dengan pengatur jumlah botol dan timer |
-| `tanya-jawab/` | Pertanyaan soal bahan, daya simpan, harga, privasi |
-| `404.html` | Halaman saat alamat salah |
-| `isi.js` | Harga, kontak, jam buka |
-| `situs.css`, `situs.js` | Tampilan, menu, kontak di footer, hitungan pesanan |
-| `ruang.js`, `botol3d.js` | Adegan 3D beranda dan halaman produk, hasil bundel dari `sumber/`. Perintahnya ada di baris atas tiap berkas sumber |
-| `assets/` | Gambar botol, stiker, dan huruf |
-| `banding/` | Website pembanding Muda dan Elegan |
-| `rencana-bubur/` | Presentasi rencana awal |
+| `halaman/` | Isi tiap halaman. `varian.html` dipakai bersama oleh Teguk, Seruput, dan Kunyah |
+| `data/varian.json` | Teks, komposisi, dan warna tiap varian |
+| `bagian/` | Kepala, menu, dan footer semua halaman |
+| `gambar/` | Gambar SVG di halaman resep |
+| `gaya/` | CSS |
+| `skrip/situs.js` | Menu, kontak, harga, pesanan |
+| `skrip/pesanan.js`, `skrip/takaran.js` | Hitungan tanpa halaman, ada tesnya |
+| `skrip/3d/` | Bentuk botol, isi botol, dan gambar stiker |
+| `skrip/beranda/` | `index.js` mesin gambar, `alat.js` benda bersama, `adegan/` satu berkas per bagian |
+| `skrip/produk.js` | Botol 3D di halaman produk |
+| `bangun.mjs` | Pembuat website |
+| `tes/` | Tes otomatis |
 
-Kepala dan footer ditulis langsung di tiap halaman. Kalau mengubah salah satunya, ubah di semua halaman.
+## Folder lain
+
+- `assets/`: foto botol, huruf, ikon.
+- `banding/` dan `rencana-bubur/`: website lama, tidak ikut dibangun.
+- `vercel.json`: alamat lama `/alus` dan `/utuh` dialihkan ke `/teguk/` dan `/seruput/`.

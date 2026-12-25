@@ -1,0 +1,659 @@
+/* Beranda. Warna tiap bagian diatur di sumber/halaman/index.html: data-dinding dan data-lantai untuk 3D,
+   --dinding, --lantai, dan --teks untuk halaman. */
+.ruang {
+  position: relative;
+  padding: 0;
+  background: var(--dinding);
+  color: var(--teks);
+  overflow: clip;
+}
+.ruang > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.ruang > .wadah {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  min-height: 600px;
+  pointer-events: none;
+}
+.kanan > .wadah {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+}
+#beranda > .wadah {
+  min-height: clamp(500px, 100svh - 150px, 660px);
+}
+.set {
+  align-self: stretch;
+  margin: 20px -40px 24px 0;
+}
+.kanan .set {
+  margin: 20px 0 24px -40px;
+}
+.kata,
+.kepala a {
+  pointer-events: auto;
+}
+.kata {
+  padding: 56px 0;
+}
+.kata > p:not(.aksi, .status) {
+  margin-top: 18px;
+  font-size: 18px;
+  max-width: 42ch;
+}
+.ruang .tombol {
+  background: var(--teks);
+  color: var(--dinding);
+}
+.ruang .tombol:hover {
+  opacity: 0.86;
+}
+.ruang .garis {
+  background: none;
+  color: var(--teks);
+}
+.ruang .garis:hover {
+  background: var(--teks);
+  color: var(--dinding);
+  opacity: 1;
+}
+.ruang :focus-visible {
+  outline-color: var(--teks);
+}
+.nota :focus-visible {
+  outline-color: var(--tinta);
+}
+
+/* Tiga varian berdampingan */
+.duo {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.duo > .ruang > .wadah {
+  display: block;
+  width: min(340px, 100% - 48px);
+  min-height: 0;
+}
+.duo .set {
+  aspect-ratio: 26/25;
+  margin: 20px -30px 0;
+}
+.duo .kata {
+  padding: 20px 0 56px;
+}
+.duo h3 {
+  font-size: 44px;
+  line-height: 1;
+  margin-top: 14px;
+}
+.duo .kata > p:not(.aksi, .tanda) {
+  margin-top: 12px;
+}
+.duo .harga {
+  margin-top: 20px;
+}
+.duo dt {
+  color: inherit;
+}
+.duo .aksi {
+  margin-top: 22px;
+}
+#v-teguk .tanda {
+  background: var(--kuning);
+}
+:is(#v-seruput, #v-kunyah) .tanda {
+  background: var(--tinta);
+  color: var(--krem);
+}
+.tambahan {
+  grid-column: 1/-1;
+  background: var(--krem);
+  color: var(--tinta);
+}
+.tambahan .wadah {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 0;
+}
+.tambahan img {
+  width: 74px;
+}
+.tambahan p {
+  max-width: 52ch;
+}
+.tambahan b {
+  display: block;
+}
+.tambahan .tanda {
+  margin-left: auto;
+  flex: none;
+  background: var(--tinta);
+  color: var(--krem);
+}
+.duo > h2 {
+  grid-column: 1/-1;
+  background: var(--tinta);
+  color: var(--krem);
+  text-align: center;
+  padding: 36px 24px;
+}
+.simpan {
+  margin-top: 10px;
+}
+.nanti {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--garis);
+  font-size: 16px;
+}
+
+/* Keuntungan: botol meledak di tengah, empat kartu miring di sudutnya. data-fase diisi adegan ledakan.js */
+#untung > .wadah {
+  display: grid;
+  grid-template: auto 1fr/1fr minmax(0, 560px) 1fr;
+  column-gap: 0;
+  padding: 52px 0 48px;
+  min-height: 720px;
+}
+.kepala-tengah {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.kepala-tengah h2 {
+  font-size: clamp(44px, 5vw, 68px);
+}
+.kepala-tengah span {
+  display: inline-block;
+}
+#untung .set {
+  grid-area: 2/2;
+  margin: 6px 0 0;
+}
+#untung ul {
+  grid-area: 2/1/3/4;
+  align-self: stretch;
+  display: grid;
+  grid-template: 1fr 1fr/280px 280px;
+  justify-content: space-between;
+  align-items: center;
+}
+#untung li {
+  --miring: -4deg;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--kuning);
+  color: var(--tinta);
+  transform: rotate(var(--miring));
+  pointer-events: auto;
+}
+#untung li:nth-child(2) {
+  --miring: 3.5deg;
+  background: #ff86b2;
+}
+#untung li:nth-child(3) {
+  --miring: 3deg;
+  background: #a9ec4e;
+}
+#untung li:nth-child(4) {
+  --miring: -3.5deg;
+  background: var(--krem);
+}
+#untung li h3 {
+  font-size: 27px;
+}
+#untung li p {
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.bahan {
+  margin-top: 22px;
+  border-top: 2px solid;
+}
+.bahan li {
+  display: grid;
+  grid-template-columns: 8.2em 1fr;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #fffaf040;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.bahan b {
+  font-weight: 600;
+  transition: color 0.25s;
+}
+.bahan .kini b {
+  color: var(--kuning);
+}
+
+#proses > .wadah {
+  display: block;
+  padding: 64px 0 60px;
+}
+.kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+#proses .set {
+  aspect-ratio: 81.6/27;
+  margin: 14px 0 18px;
+}
+#proses ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+#proses li {
+  padding: 0 14px;
+}
+#proses li canvas {
+  display: none;
+}
+#proses li p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ruang .nota {
+  margin-top: 22px;
+  background: var(--krem);
+  color: var(--tinta);
+  padding: 20px 24px;
+}
+.nota .baris {
+  padding: 13px 0;
+}
+.nota .total {
+  padding-bottom: 0;
+}
+.ruang .nota .lebar {
+  background: var(--tinta);
+  color: #fff;
+  margin-top: 16px;
+}
+.status {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+#tanya > .wadah {
+  align-items: start;
+}
+#tanya .kata {
+  padding-top: 64px;
+}
+#tanya .set {
+  max-height: 560px;
+}
+.ruang .tanya {
+  margin-top: 22px;
+  border-top: 2px solid;
+}
+.ruang .tanya details {
+  border-color: #fffaf04d;
+}
+.ruang .tanya summary {
+  padding: 13px 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.ruang .tanya p {
+  color: inherit;
+  padding: 0 30px 14px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.kaki-bawah button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.kaki-bawah button:hover {
+  color: #fff;
+}
+.kaki-bawah button {
+  justify-self: start;
+  align-self: flex-start;
+}
+
+/* Tanpa WebGL atau tanpa JavaScript: foto botol biasa */
+:is(.datar, html:not(.js)) .ruang:not(#proses) .set {
+  background: url(/assets/botol-teguk.webp) center/auto min(88%, 480px) no-repeat;
+}
+:is(.datar, html:not(.js)) #v-seruput .set {
+  background-image: url(/assets/botol-seruput.webp) !important;
+}
+:is(.datar, html:not(.js)) #v-kunyah .set {
+  background-image: url(/assets/botol-kunyah.webp) !important;
+}
+:is(.datar, html:not(.js)) #proses .set,
+.datar .ruang canvas {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #beranda .kata > * {
+    animation: masuk 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  #beranda .kata > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  #beranda .kata > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  @keyframes masuk {
+    from {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+  }
+  .kepala-tengah span {
+    transition:
+      transform 0.16s,
+      color 0.16s;
+  }
+  [data-fase='kocok'] [data-kata='kocok'] {
+    color: var(--kuning);
+    animation: getar 0.14s linear infinite;
+  }
+  [data-fase='buka'] [data-kata='buka'] {
+    color: var(--kuning);
+    transform: translateY(-6px) scale(1.12);
+  }
+  [data-fase='boom'] [data-kata='boom'] {
+    color: var(--kuning);
+    animation: ledak 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  [data-fase='boom'] li {
+    animation: lonjak 0.75s cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  [data-fase='boom'] li:nth-child(even) {
+    animation-delay: 0.07s;
+  }
+  .jeda :is(.kepala-tengah span, #untung li) {
+    animation: none !important;
+  }
+  @keyframes getar {
+    25% {
+      transform: translate(-2px, 1px) rotate(-2deg);
+    }
+    75% {
+      transform: translate(2px, -1px) rotate(2deg);
+    }
+  }
+  @keyframes ledak {
+    0% {
+      transform: scale(0.7);
+    }
+    35% {
+      transform: scale(1.4) rotate(-5deg);
+    }
+  }
+  @keyframes lonjak {
+    0% {
+      transform: rotate(var(--miring)) scale(0.94);
+    }
+    35% {
+      transform: rotate(calc(var(--miring) * -1.6)) scale(1.1);
+    }
+  }
+  .ruang .tombol {
+    transition:
+      transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1),
+      background 0.15s,
+      opacity 0.15s;
+  }
+  .ruang .tombol:hover {
+    transform: translateY(-3px);
+  }
+  .ruang .tombol:active {
+    transform: scale(0.96);
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .ruang > .wadah {
+    grid-template-columns: minmax(0, 370px) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .kanan > .wadah {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 370px);
+  }
+  #proses ol {
+    gap: 10px;
+  }
+  #proses li {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 760px) {
+  .ruang {
+    background: var(--lantai);
+  }
+  .ruang > .wadah,
+  .kanan > .wadah,
+  #beranda > .wadah,
+  #tanya > .wadah {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .ruang > canvas {
+    height: 330px;
+  }
+  #beranda > canvas {
+    height: 370px;
+  }
+  .set,
+  .kanan .set,
+  #tanya .set {
+    height: 330px;
+    margin: 0 -20px;
+    padding: 0;
+    border: 8px solid transparent;
+  }
+  #beranda .set {
+    height: 370px;
+  }
+  .wadah > .set {
+    order: -1;
+  }
+  .ruang:not(#proses) > .wadah {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .kata,
+  #tanya .kata {
+    padding: 22px 0 44px;
+  }
+  .kata > p:not(.aksi, .status) {
+    font-size: 17px;
+    margin-top: 12px;
+  }
+  .kata .aksi {
+    margin-top: 20px;
+  }
+  .ruang .tombol:not(.garis) {
+    color: var(--lantai);
+  }
+  .ruang .nota .lebar {
+    color: #fff;
+  }
+  .bahan li {
+    grid-template-columns: 7.4em 1fr;
+  }
+  .ruang .nota {
+    padding: 16px 18px 18px;
+  }
+  #untung > .wadah {
+    padding: 0 0 48px;
+  }
+  .kepala-tengah {
+    order: -2;
+    margin: 40px 0 0;
+  }
+  .kepala-tengah h2 {
+    font-size: 46px;
+  }
+  #untung .set {
+    height: 400px;
+    margin: 0 -20px;
+  }
+  #untung > canvas {
+    height: 490px;
+  }
+  #untung ul {
+    display: grid;
+    grid-template: auto/1fr 1fr;
+    gap: 14px 12px;
+    margin-top: 8px;
+  }
+  #untung li {
+    padding: 15px 14px;
+    border-radius: 14px;
+  }
+  #untung li h3 {
+    font-size: 22px;
+  }
+  #untung li p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .duo {
+    display: block;
+  }
+  .duo > .ruang > .wadah {
+    display: flex;
+    width: calc(100% - 40px);
+    margin: 0 auto;
+  }
+  .duo .set {
+    aspect-ratio: auto;
+    height: 330px;
+    margin: 0 -20px;
+  }
+  .duo .kata {
+    padding: 20px 0 40px;
+  }
+  .duo h3 {
+    font-size: 38px;
+  }
+  .tambahan .wadah {
+    gap: 6px 14px;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+  }
+  .tambahan img {
+    grid-row: 1/3;
+  }
+  .tambahan .tanda {
+    margin-left: 0;
+    justify-self: start;
+  }
+  .tambahan img {
+    width: 72px;
+  }
+  .tambahan p {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  #proses {
+    background: var(--dinding);
+  }
+  #proses > canvas,
+  #proses .set {
+    display: none;
+  }
+  #proses > .wadah {
+    padding: 44px 0;
+  }
+  .kepala {
+    display: block;
+  }
+  .kepala .tombol {
+    margin-top: 16px;
+  }
+  #proses ol {
+    display: block;
+    margin-top: 24px;
+  }
+  #proses li {
+    display: grid;
+    grid-template-columns: 136px 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 0;
+  }
+  #proses li + li {
+    margin-top: 14px;
+  }
+  #proses li canvas {
+    display: block;
+    width: 136px;
+    height: 176px;
+    border-radius: 14px;
+    touch-action: pan-y;
+  }
+  html:not(.js) #proses li canvas {
+    display: none;
+  }
+  html:not(.js) #proses li,
+  .datar #proses li {
+    display: block;
+  }
+}
+html {
+  scroll-padding-top: 72px;
+}
+#proses > .wadah {
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  #untung ul {
+    grid-template-columns: 220px 220px;
+  }
+  #untung li h3 {
+    font-size: 23px;
+  }
+  #untung li p {
+    font-size: 16px;
+  }
+}
+.kabar {
+  margin-top: 16px;
+  font-weight: 600;
+}
+.simpan + .simpan {
+  margin-top: 6px;
+}
+/* Judul tetap terbaca saat kacang lewat di belakangnya */
+.kepala-tengah h2 {
+  text-shadow:
+    0 0 6px var(--dinding),
+    0 0 18px var(--dinding);
+}

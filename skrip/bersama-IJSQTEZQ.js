@@ -1,0 +1,1 @@
+var o=(e,t=document)=>t.querySelector(e),c=(e,t=document)=>[...t.querySelectorAll(e)],n=matchMedia("(prefers-reduced-motion: reduce)"),r=new URLSearchParams(location.search).has("uji"),a=()=>!!document.createElement("canvas").getContext("webgl2");export{o as a,c as b,n as c,r as d,a as e};
