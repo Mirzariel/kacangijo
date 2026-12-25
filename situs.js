@@ -4,12 +4,14 @@ const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [..
 document.documentElement.classList.add('js')
 
 const tm = $('.buka-menu'), menu = $('#menu')
-const bukaMenu = b => { menu.classList.toggle('buka', b); tm.setAttribute('aria-expanded', b); tm.textContent = b ? 'Tutup' : 'Menu' }
-tm.hidden = false
-tm.addEventListener('click', () => bukaMenu(!menu.classList.contains('buka')))
-menu.addEventListener('click', e => { if (e.target.closest('a')) bukaMenu(false) })
-addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('buka')) { bukaMenu(false); tm.focus() } })
-for (const a of $$('a', menu)) if (a.pathname === location.pathname && !a.hash) a.setAttribute('aria-current', 'page')
+if (tm) {
+  const bukaMenu = b => { menu.classList.toggle('buka', b); tm.setAttribute('aria-expanded', b); tm.textContent = b ? 'Tutup' : 'Menu' }
+  tm.hidden = false
+  tm.addEventListener('click', () => bukaMenu(!menu.classList.contains('buka')))
+  menu.addEventListener('click', e => { if (e.target.closest('a')) bukaMenu(false) })
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('buka')) { bukaMenu(false); tm.focus() } })
+  for (const a of $$('a', menu)) if (a.pathname === location.pathname && !a.hash) a.setAttribute('aria-current', 'page')
+}
 
 const { harga: h, whatsapp, shopeefood, jam } = window.NORMAN || {}
 const angka = v => Number(String(v ?? '').replace(/\D/g, '')) || 0   // '12.000' dan 12000 sama saja
@@ -39,6 +41,7 @@ if (nota) {
     const satu = harga(jalur), buka = jalur === 'langsung' ? wa : shopee
     $('[data-satuan]').textContent = satu ? rupiah(satu) + ' per botol' : 'Harga menyusul'
     $('output', nota).textContent = n; kurang.disabled = n < 2
+    dispatchEvent(new CustomEvent('pesanan', { detail: n }))
     $('.total').hidden = !satu; $('.total b').textContent = rupiah(satu * n)
     $('[data-status]').textContent = buka
       ? [satu && 'Total belum termasuk ongkir.', jam && `Buka ${jam}.`].filter(Boolean).join(' ')
