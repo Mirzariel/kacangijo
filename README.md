@@ -8,13 +8,13 @@ Ubah `isi.js` saja. Di GitHub: buka berkasnya, klik ikon pensil, isi, lalu Commi
 - Harga yang kosong tampil sebagai "Harga menyusul".
 - Tombol pesan baru muncul setelah nomor WhatsApp atau tautan ShopeeFood diisi.
 
-Yang dijual sekarang baru Norman Alus. Harga Utuh dan ketan tetap ada di `isi.js`, tapi belum ditampilkan.
+Yang bisa dipesan sekarang baru Norman Alus. Utuh dan ketan hitam ditampilkan dengan tanda "Menyusul".
 
 ## Isi
 | Berkas | Isinya |
 | --- | --- |
-| `index.html`, `beranda.css` | Beranda yang digulir biasa, enam bagian berwarna. Warna tiap bagian ada di atribut `data-dinding`, `data-lantai`, dan `style` pada `<section>` |
-| `alus/` | Halaman produk Norman Alus |
+| `index.html`, `beranda.css` | Beranda yang digulir biasa, bagian-bagiannya berwarna. Warna tiap bagian ada di atribut `data-dinding`, `data-lantai`, dan `style` pada `<section>` |
+| `alus/`, `utuh/` | Halaman produk Norman Alus dan Norman Utuh |
 | `cara-membuat/` | Resep dengan pengatur jumlah botol dan timer |
 | `tanya-jawab/` | Pertanyaan soal bahan, daya simpan, harga, privasi |
 | `404.html` | Halaman saat alamat salah |

@@ -33,3 +33,4 @@
   .masak{grid-template:"h" "b" "l"/1fr;gap:20px;padding:44px 0}.masak .gambar{width:96px}.masak .gambar[viewBox="0 30 400 830"]{width:60px}
   .porsi span{width:100%}
 }
+.beda{display:block;margin-top:6px}

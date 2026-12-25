@@ -6,6 +6,7 @@ import {
   Raycaster, BoxGeometry, BackSide,
 } from 'three'
 import ad from './stiker/s-alus-depan.webp'
+import ud from './stiker/s-utuh-depan.webp'
 
 
 
@@ -62,7 +63,7 @@ export function alatBotol(r, adegan, minta) {
     const t = muat.load(f, minta); t.colorSpace = SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy()
     return new MeshStandardMaterial({ map: t, transparent: true, roughness: .5, envMapIntensity: .55 })
   }
-  const mStiker = { alus: stiker(ad) }
+  const mStiker = { alus: stiker(ad), utuh: stiker(ud) }
   const WARNA = { utuh: ['#6f8236', '#8fa348'], alus: ['#aab27e', '#bcc394'] }
 
   function minuman(v) {
