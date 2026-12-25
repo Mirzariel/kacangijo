@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /banding/
+Disallow: /rencana-bubur/
+Sitemap: https://kacangijo.vercel.app/sitemap.xml
