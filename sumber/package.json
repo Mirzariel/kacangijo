@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node bangun.mjs",
+    "kunci": "node kunci.mjs",
     "dev": "node bangun.mjs && node server.mjs",
     "lint": "eslint .",
     "test": "node bangun.mjs --cek && node --test tes/*.test.mjs",

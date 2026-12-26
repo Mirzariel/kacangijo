@@ -36,6 +36,13 @@ test('pesan WhatsApp hanya menyebut varian yang dipilih', () => {
   assert.equal(new URL(tautanWa('62812', pesan)).searchParams.get('text'), pesan)
 })
 
+test('air tebu ikut total dan disebut di sapaan', () => {
+  const jumlah = { teguk: 1, tebuLemon: 2 }
+  assert.equal(totalHarga({ ...HARGA, tebuLemon: { langsung: 10000 } }, jumlah, 'langsung'), 32000)
+  assert.match(pesanWa(jumlah, 32000), /^Halo, aku mau pesan minuman kacang ijo dan air tebu dong\n\nTeguk: 1 botol\nAir tebu Asya lemon: 2 botol/)
+  assert.match(pesanWa({ tebuMurni: 1 }, null), /^Halo, aku mau pesan air tebu dong/)
+})
+
 test('tautan toko harus https', () => {
   assert.equal(alamatAman(' https://shopee.co.id/norman '), 'https://shopee.co.id/norman')
   for (const v of ['', null, 'shopee.co.id', 'javascript:alert(1)']) assert.equal(alamatAman(v), '')

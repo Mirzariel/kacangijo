@@ -34,3 +34,10 @@ test('huruf dan gambar yang disebut di CSS ada', () => {
     for (const [, url] of baca(`gaya/${f}.css`).matchAll(/url\(["']?(\/[^)"']+)/g)) assert.ok(existsSync(join(AKAR, url)), url)
   }
 })
+
+test('takaran resep tidak ikut terunggah', () => {
+  for (const f of HALAMAN) assert.doesNotMatch(baca(f), /\d+ (g|sdt)\b|data-x/, f)
+  for (const f of ['gaya/resep.css', 'skrip/resep.js']) assert.doesNotMatch(baca(f), /Kacang hijau<|Gula pasir</, f)
+  assert.deepEqual(Object.keys(JSON.parse(baca('assets/resep-terkunci.json'))), ['putaran', 'garam', 'iv', 'isi'])
+  assert.match(baca('.gitignore'), /sumber\/rahasia/)
+})

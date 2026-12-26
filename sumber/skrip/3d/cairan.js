@@ -3,7 +3,15 @@
 import { Color, DoubleSide, MeshStandardMaterial, Vector3 } from 'three'
 
 /* Warna bagian bawah dan atas minuman */
-const WARNA = { teguk: ['#5fae1c', '#93d63a'], seruput: ['#357a10', '#5da524'], kunyah: ['#79b929', '#b3e05a'] }
+const WARNA = {
+  teguk: ['#5fae1c', '#93d63a'],
+  seruput: ['#357a10', '#5da524'],
+  kunyah: ['#79b929', '#b3e05a'],
+  tebuMurni: ['#a9b52c', '#cdd552'],
+  tebuLemon: ['#e3bd10', '#f7dc45'],
+}
+/** Air tebu tidak memakai lapisan santan. */
+export const bersantan = v => !v.startsWith('tebu')
 
 export function buatCairan(varian) {
   const u = {

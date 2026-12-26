@@ -28,6 +28,7 @@ import { adeganPembuka } from './adegan/pembuka.js'
 import { adeganPesan } from './adegan/pesan.js'
 import { JARAK, adeganProses } from './adegan/proses.js'
 import { adeganTanya } from './adegan/tanya.js'
+import { adeganTebu } from './adegan/tebu.js'
 import { adeganVarian } from './adegan/varian.js'
 import { buatAlat } from './alat.js'
 
@@ -136,6 +137,7 @@ function mulai() {
     ['beranda', adeganPembuka(alat)],
     ['isi', adeganBahan(alat)],
     ['proses', adeganProses(alat)],
+    ['tebu', adeganTebu(alat)],
     ['pesan', adeganPesan(alat)],
     ['tanya', adeganTanya(alat)],
     ['untung', adeganLedakan(alat)],

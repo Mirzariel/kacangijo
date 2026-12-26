@@ -2,6 +2,7 @@
 import { CylinderGeometry, Group } from 'three'
 import { jepit, halus, campur, pental } from '../../bantu.js'
 import { $ } from '../../dom.js'
+import { SEMUA } from '../../pesanan.js'
 
 const TEMPAT = 6 // paling banyak botol di meja
 
@@ -16,7 +17,7 @@ function susun(jumlah) {
         hasil.push(v)
       }
   }
-  return hasil.sort((a, b) => Object.keys(jumlah).indexOf(a) - Object.keys(jumlah).indexOf(b))
+  return hasil.sort((a, b) => SEMUA.indexOf(a) - SEMUA.indexOf(b))
 }
 
 export function adeganPesan(alat) {

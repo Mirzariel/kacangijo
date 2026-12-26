@@ -1,6 +1,21 @@
 /* Dipakai semua halaman: menu HP, kontak, harga, pesanan, dan tautan ke satu pertanyaan. Isinya diatur di isi.js. */
 import { $, $$ } from './dom.js'
-import { MAKS, SAPAAN, VARIAN, alamatAman, hargaSatuan, nomorWa, pesanWa, rupiah, tautanWa, totalHarga, tulisNomor } from './pesanan.js'
+import {
+  MAKS,
+  SAPAAN,
+  SEMUA,
+  TANYA_TEBU,
+  TEBU,
+  VARIAN,
+  alamatAman,
+  hargaSatuan,
+  nomorWa,
+  pesanWa,
+  rupiah,
+  tautanWa,
+  totalHarga,
+  tulisNomor,
+} from './pesanan.js'
 
 document.documentElement.classList.add('js')
 pasangMenu()
@@ -12,7 +27,10 @@ if (isi) {
   const kontak = { wa: nomorWa(isi.whatsapp), shopee: alamatAman(isi.shopeefood), jam: String(isi.jam ?? '').trim() }
   tulisHarga(isi.harga)
   tulisKontak(kontak)
-  if ($('.nota')) pasangPesanan(isi.harga, kontak)
+  if ($('.nota')) {
+    pasangTebu(isi.harga, kontak.wa)
+    pasangPesanan(isi.harga, kontak)
+  }
 } else console.warn('isi.js tidak terbaca. Periksa tanda kutip dan komanya.')
 
 function pasangMenu() {
@@ -75,13 +93,23 @@ function tulisKontak({ wa, shopee, jam }) {
   }
 }
 
+/* Air tebu yang harganya dikosongkan tidak masuk nota. Kalau dua-duanya kosong, tombolnya jadi bertanya di WhatsApp. */
+function pasangTebu(harga, wa) {
+  const aksi = $('[data-tebu]'),
+    dijual = TEBU.filter(v => hargaSatuan(harga, v, 'langsung'))
+  for (const v of TEBU) $(`[data-pilih="${v}"]`).hidden = !dijual.includes(v)
+  if (dijual.length) return
+  if (wa) Object.assign(aksi, { href: tautanWa(wa, TANYA_TEBU), target: '_blank', rel: 'noopener', textContent: 'Tanya harga di WhatsApp' })
+  else aksi.hidden = true
+}
+
 function pasangPesanan(harga, { wa, shopee, jam }) {
   const nota = $('.nota'),
     aksi = $('[data-aksi]'),
     nomor = $('[data-nomor]')
   const mau = new URLSearchParams(location.search).get('varian')
-  const jumlah = Object.fromEntries(VARIAN.map(v => [v, 0]))
-  jumlah[VARIAN.includes(mau) ? mau : VARIAN[0]] = 1
+  const jumlah = Object.fromEntries(SEMUA.map(v => [v, 0]))
+  jumlah[SEMUA.includes(mau) ? mau : VARIAN[0]] = 1
   let jalur = 'langsung'
 
   if (wa) {
@@ -93,7 +121,7 @@ function pasangPesanan(harga, { wa, shopee, jam }) {
   function tulis() {
     const langsung = jalur === 'langsung',
       buka = langsung ? wa : shopee
-    const botol = VARIAN.reduce((n, v) => n + jumlah[v], 0),
+    const botol = SEMUA.reduce((n, v) => n + jumlah[v], 0),
       total = totalHarga(harga, jumlah, jalur)
     for (const baris of $$('[data-pilih]', nota)) {
       const v = baris.dataset.pilih,

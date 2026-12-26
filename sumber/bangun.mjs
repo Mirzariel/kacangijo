@@ -2,7 +2,7 @@
    node bangun.mjs          sekali jalan
    node bangun.mjs --cek    gagal kalau hasil di folder utama belum diperbarui */
 import { build } from 'esbuild'
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -49,8 +49,6 @@ async function daftarHalaman() {
 
 async function buatHalaman() {
   const [rangka, atas, kaki] = await Promise.all(['rangka', 'atas', 'kaki'].map(f => baca(`bagian/${f}.html`)))
-  const gambar = {}
-  for (const f of await readdir(join(SUMBER, 'gambar'))) gambar[f.replace('.svg', '')] = (await baca(`gambar/${f}`)).trim()
 
   return (await daftarHalaman()).map(h => {
     const beranda = h.alamat === '/' ? '' : '/'
@@ -68,7 +66,6 @@ async function buatHalaman() {
           { beranda, jeda: h.jeda ? '<button type="button" data-jeda hidden>Jeda animasi</button>\n      ' : '' },
           'bagian/kaki.html',
         ).trim(),
-        isi: h.isi.replace(/\{\{gambar:(\w+)\}\}/g, (_, n) => gambar[n]),
       },
       'bagian/rangka.html',
     )

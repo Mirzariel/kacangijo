@@ -228,6 +228,17 @@
   font-size: 16px;
   line-height: 1.45;
 }
+#tebu .bahan li {
+  border-color: #17110f40;
+}
+.harga-tebu {
+  display: block;
+  font-weight: 600;
+}
+.kata > .catatan:not(.aksi) {
+  margin-top: 14px;
+  font-size: 15px;
+}
 .bahan b {
   font-weight: 600;
   transition: color 0.25s;
@@ -343,6 +354,9 @@
 }
 :is(.datar, html:not(.js)) #v-kunyah .set {
   background-image: url(/assets/botol-kunyah.webp) !important;
+}
+:is(.datar, html:not(.js)) #tebu .set {
+  background: url(/assets/air-tebu.webp) center/contain no-repeat !important;
 }
 :is(.datar, html:not(.js)) #proses .set,
 .datar .ruang canvas {

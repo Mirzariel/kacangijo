@@ -219,3 +219,34 @@
   display: block;
   margin-top: 6px;
 }
+
+/* Pintu khusus owner */
+.pintu {
+  min-height: 60vh;
+}
+.pintu form {
+  display: grid;
+  gap: 10px;
+  padding-top: 28px;
+}
+.pintu label {
+  font-weight: 600;
+}
+.pintu input,
+.pintu button {
+  width: min(340px, 100%);
+  min-height: 52px;
+  font: inherit;
+}
+.pintu input {
+  padding: 0 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--tinta);
+}
+.pintu [role='status'] {
+  margin: 0;
+  min-height: 1.6em;
+  font-weight: 600;
+}

@@ -9,6 +9,15 @@ Ubah `isi.js` saja. Di GitHub: buka berkasnya, klik ikon pensil, isi, lalu Commi
 - Harga yang kosong tampil sebagai "Harga menyusul".
 - Tanda "belum buka" di ShopeeFood hilang sendiri setelah tautannya diisi.
 
+## Resep khusus owner
+
+Resep ada di `/cara-membuat/` (tautan "Khusus owner" di footer) dan terkunci password. Yang diunggah hanya `assets/resep-terkunci.json`. Naskah aslinya, `sumber/rahasia/resep.html`, sengaja tidak masuk GitHub. Setelah mengubah naskah atau password:
+
+```sh
+cd sumber
+SANDI=... npm run kunci
+```
+
 ## Ganti teks, tampilan, atau 3D
 
 Sumbernya di `sumber/`. Berkas HTML, `skrip/`, `gaya/`, dan `sitemap.xml` di folder utama dibuat otomatis, jadi jangan diubah langsung. Butuh Node 22 atau lebih baru.
@@ -30,7 +39,7 @@ Setelah mengubah `sumber/`, jalankan `npm run build` lalu commit hasilnya juga.
 | `halaman/` | Isi tiap halaman. `varian.html` dipakai bersama oleh Teguk, Seruput, dan Kunyah |
 | `data/varian.json` | Teks, komposisi, dan warna tiap varian |
 | `bagian/` | Kepala, menu, dan footer semua halaman |
-| `gambar/` | Gambar SVG di halaman resep |
+| `gambar/` | Gambar SVG untuk resep yang dikunci |
 | `gaya/` | CSS |
 | `skrip/situs.js` | Menu, kontak, harga, pesanan |
 | `skrip/pesanan.js`, `skrip/takaran.js` | Hitungan tanpa halaman, ada tesnya |

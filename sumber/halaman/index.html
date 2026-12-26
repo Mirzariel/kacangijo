@@ -56,13 +56,24 @@
   <h2>Lima bahan, tiga cara</h2>
   <p>Ketiganya dari bahan yang sama. Bedanya cuma cara kacangnya diolah. Dan ya, ada gulanya.</p>
   <ul class="bahan"><li data-bahan><b>Air</b><span>untuk merebus kacangnya</span></li><li data-bahan><b>Kacang hijau</b><span>direbus dulu sampai empuk</span></li><li data-bahan><b>Santan instan</b><span>dituang terakhir, jadi lapisan di atas</span></li><li data-bahan><b>Gula pasir</b><span>dimasukkan di akhir, lalu dimasak sebentar</span></li><li data-bahan><b>Garam</b><span>masuk ke minuman dan santannya</span></li></ul>
-  <p class="aksi"><a class="tombol" href="/cara-membuat/">Lihat takarannya</a></p>
 </div>
 </div></section>
 <section id="proses" class="ruang" data-dinding="#ffc810" data-lantai="#f2ac00" style="--dinding:#ffc810;--lantai:#f2ac00;--teks:#17110f"><canvas aria-hidden="true"></canvas><div class="wadah">
-<div class="kepala"><h2>Dari biji sampai botol</h2><a class="tombol garis" href="/cara-membuat/">Resep lengkap</a></div>
+<div class="kepala"><h2>Dari biji sampai botol</h2></div>
 <div class="set"></div>
 <ol><li><canvas aria-hidden="true"></canvas><div><h3>1. Direbus</h3><p>Kacang hijau dicuci, lalu direbus sampai empuk.</p></div></li><li><canvas aria-hidden="true"></canvas><div><h3>2. Diolah sesuai varian</h3><p>Teguk diblender lalu disaring. Seruput cuma diblender. Kunyah tidak diblender.</p></div></li><li><canvas aria-hidden="true"></canvas><div><h3>3. Didinginkan, lalu diisi</h3><p>Dingin dulu di atas es, baru masuk ke botol baru.</p></div></li><li><canvas aria-hidden="true"></canvas><div><h3>4. Santan paling akhir</h3><p>Dituang pelan supaya tetap di atas, lalu botolnya ditutup.</p></div></li></ol>
+</div></section>
+<section id="tebu" class="ruang kanan" data-dinding="#12b5a3" data-lantai="#0a9e8e" style="--dinding:#12b5a3;--lantai:#0a9e8e;--teks:#17110f"><canvas role="img" aria-label="Dua botol air tebu Asya, murni dan lemon, di depan batang tebu"></canvas><div class="wadah">
+<div class="set"></div><div class="kata">
+  <h2>Ada air tebu Asya juga</h2>
+  <p>Lagi nggak pengen kacang ijo? Ini air tebu dalam botol, isi 250 ml. Pilihannya dua.</p>
+  <ul class="bahan">
+    <li><b>Murni</b><span>Rasa tebunya aja, tanpa lemon. <span class="harga-tebu" data-harga="langsung" data-varian="tebuMurni">Rp10.000</span></span></li>
+    <li><b>Lemon</b><span>Air tebu ditambah lemon, jadi ada asamnya. <span class="harga-tebu" data-harga="langsung" data-varian="tebuLemon">Rp10.000</span></span></li>
+  </ul>
+  <p class="aksi"><a class="tombol" data-tebu href="#pesan">Pesan air tebu</a></p>
+  <p class="catatan">Gambar 3D. Botol dan labelnya bisa beda dari yang asli.</p>
+</div>
 </div></section>
 <section id="pesan" class="ruang" data-dinding="#ff86b2" data-lantai="#f5699c" style="--dinding:#ff86b2;--lantai:#f5699c;--teks:#17110f"><canvas aria-hidden="true"></canvas><div class="wadah">
 <div class="kata">
@@ -73,14 +84,16 @@
     <div class="baris" data-pilih="teguk"><span><b>Teguk</b><small data-satuan>Rp12.000 langsung, Rp16.000 di ShopeeFood</small></span><span class="jumlah" hidden><button type="button" data-ubah="-1" aria-label="Kurangi Teguk">&minus;</button><output aria-label="Jumlah Teguk">1</output><button type="button" data-ubah="1" aria-label="Tambah Teguk">+</button></span></div>
     <div class="baris" data-pilih="seruput"><span><b>Seruput</b><small data-satuan>Rp12.000 langsung, Rp16.000 di ShopeeFood</small></span><span class="jumlah" hidden><button type="button" data-ubah="-1" aria-label="Kurangi Seruput">&minus;</button><output aria-label="Jumlah Seruput">0</output><button type="button" data-ubah="1" aria-label="Tambah Seruput">+</button></span></div>
     <div class="baris" data-pilih="kunyah"><span><b>Kunyah</b><small data-satuan>Rp12.000 langsung, Rp16.000 di ShopeeFood</small></span><span class="jumlah" hidden><button type="button" data-ubah="-1" aria-label="Kurangi Kunyah">&minus;</button><output aria-label="Jumlah Kunyah">0</output><button type="button" data-ubah="1" aria-label="Tambah Kunyah">+</button></span></div>
+    <div class="baris" data-pilih="tebuMurni"><span><b>Air tebu Asya murni</b><small data-satuan>Rp10.000 langsung</small></span><span class="jumlah" hidden><button type="button" data-ubah="-1" aria-label="Kurangi Air tebu Asya murni">&minus;</button><output aria-label="Jumlah Air tebu Asya murni">0</output><button type="button" data-ubah="1" aria-label="Tambah Air tebu Asya murni">+</button></span></div>
+    <div class="baris" data-pilih="tebuLemon"><span><b>Air tebu Asya lemon</b><small data-satuan>Rp10.000 langsung</small></span><span class="jumlah" hidden><button type="button" data-ubah="-1" aria-label="Kurangi Air tebu Asya lemon">&minus;</button><output aria-label="Jumlah Air tebu Asya lemon">0</output><button type="button" data-ubah="1" aria-label="Tambah Air tebu Asya lemon">+</button></span></div>
     <div class="baris total" hidden><span>Total</span><b></b></div>
     <a class="tombol lebar" data-aksi href="https://wa.me/6281220743606?text=Halo%2C%20aku%20mau%20pesan%20minuman%20kacang%20ijo%20dong" target="_blank" rel="noopener">Pesan via WhatsApp</a>
     <p class="nomor" data-nomor><a href="https://wa.me/6281220743606?text=Halo%2C%20aku%20mau%20pesan%20minuman%20kacang%20ijo%20dong" target="_blank" rel="noopener">0812-2074-3606</a></p>
-    <p class="nanti">Isi 220 ml per botol. Tambahan <b>ketan hitam</b> menyusul.</p>
+    <p class="nanti">Kacang ijo isi 220 ml, air tebu isi 250 ml. Tambahan <b>ketan hitam</b> menyusul.</p>
   </div>
   <p class="status" data-status role="status"></p>
   <p class="simpan">Dibuat di Limo, Depok. Area antar dan ongkirnya kami kabari lewat chat.</p>
-  <p class="simpan">Simpan dingin. Kocok dulu sebelum diminum. Habiskan di hari yang sama.</p>
+  <p class="simpan">Untuk minuman kacang ijo: simpan dingin, kocok dulu, dan habiskan di hari yang sama.</p>
 </div><div class="set"></div>
 </div></section>
 <section id="tanya" class="ruang kanan" data-dinding="#2549ea" data-lantai="#1b39c4" style="--dinding:#2549ea;--lantai:#1b39c4;--teks:#fffaf0"><canvas aria-hidden="true"></canvas><div class="wadah">

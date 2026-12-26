@@ -27,9 +27,11 @@ import {
 import teguk from './stiker/s-teguk.webp'
 import seruput from './stiker/s-seruput.webp'
 import kunyah from './stiker/s-kunyah.webp'
+import tebuMurni from './stiker/s-tebu-murni.webp'
+import tebuLemon from './stiker/s-tebu-lemon.webp'
 
 import { campur, jepit } from '../bantu.js'
-import { buatCairan } from './cairan.js'
+import { bersantan, buatCairan } from './cairan.js'
 
 export function alatBotol(r, adegan, minta) {
   /* Studio kecil untuk pantulan: ruangan terang dengan tiga lampu kotak */
@@ -178,7 +180,7 @@ export function alatBotol(r, adegan, minta) {
       return new MeshStandardMaterial({ map: t, transparent: true, roughness: 0.5, envMapIntensity: 0.55 })
     }
   /* Gambar stiker baru dimuat saat variannya dipakai */
-  const alamat = { teguk, seruput, kunyah },
+  const alamat = { teguk, seruput, kunyah, tebuMurni, tebuLemon },
     mStiker = {},
     stikerVarian = v => (mStiker[v] ??= stiker(alamat[v]))
   /* Bayangan lembut di lantai */
@@ -313,7 +315,7 @@ export function alatBotol(r, adegan, minta) {
     o.u.titik.value.copy(V.set(0, 0.12 + isi * (ISI - 0.12) - 8, 0)).applyMatrix4(o.badan.matrixWorld)
     if (isi < 0.02) o.u.titik.value.y -= 30
     o.u.arah.value.copy(nor)
-    o.u.santan.value = 2.12 * (q.santan ?? 1)
+    o.u.santan.value = 2.12 * (q.santan ?? Number(bersantan(o.v)))
     o.u.aduk.value = o.aduk
     o.u.putar.value = o.aduk * 9
     o.bayang.position.set(q.x + 0.4, -0.05, 0.2)

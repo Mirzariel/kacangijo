@@ -1,8 +1,20 @@
 /* Hitungan harga dan pesan WhatsApp. Tidak menyentuh halaman, jadi bisa dites sendiri. */
 export const VARIAN = ['teguk', 'seruput', 'kunyah']
-export const NAMA = { teguk: 'Teguk', seruput: 'Seruput', kunyah: 'Kunyah', ketan: 'Ketan hitam' }
+/** Air tebu merek Asya, produk terpisah dari kacang ijo. Hilang dari nota kalau harganya dikosongkan. */
+export const TEBU = ['tebuMurni', 'tebuLemon']
+export const SEMUA = [...VARIAN, ...TEBU]
+export const NAMA = {
+  teguk: 'Teguk',
+  seruput: 'Seruput',
+  kunyah: 'Kunyah',
+  ketan: 'Ketan hitam',
+  tebuMurni: 'Air tebu Asya murni',
+  tebuLemon: 'Air tebu Asya lemon',
+}
 export const MAKS = 99
-export const SAPAAN = 'Halo, aku mau pesan minuman kacang ijo dong'
+const sapa = apa => `Halo, aku mau pesan ${apa} dong`
+export const SAPAAN = sapa('minuman kacang ijo')
+export const TANYA_TEBU = 'Halo, aku mau tanya air tebunya dong. Harganya berapa ya?'
 
 /** '12.000', 'Rp12.000', dan 12000 dibaca sama. Yang kosong jadi 0. */
 export const angka = v => Number(String(v ?? '').replace(/\D/g, '')) || 0
@@ -28,7 +40,7 @@ export const tulisNomor = wa => ('0' + wa.slice(2)).replace(/(\d{4})(\d{4})(\d+)
 /** Total harga. null kalau ada varian yang dipilih tapi harganya belum diisi. */
 export function totalHarga(harga, jumlah, jalur) {
   let total = 0
-  for (const v of VARIAN)
+  for (const v of SEMUA)
     if (jumlah[v]) {
       const satu = hargaSatuan(harga, v, jalur)
       if (!satu) return null
@@ -38,8 +50,12 @@ export function totalHarga(harga, jumlah, jalur) {
 }
 
 export function pesanWa(jumlah, total) {
-  const isi = VARIAN.filter(v => jumlah[v]).map(v => `${NAMA[v]}: ${jumlah[v]} botol`)
-  return [SAPAAN, '', ...isi, ...(total ? [`Total ${rupiah(total)}`] : []), '', 'Nama:', 'Alamat:'].join('\n')
+  const pilih = SEMUA.filter(v => jumlah[v])
+  const isi = pilih.map(v => `${NAMA[v]}: ${jumlah[v]} botol`)
+  const apa = [pilih.some(v => VARIAN.includes(v)) && 'minuman kacang ijo', pilih.some(v => TEBU.includes(v)) && 'air tebu']
+  return [sapa(apa.filter(Boolean).join(' dan ')), '', ...isi, ...(total ? [`Total ${rupiah(total)}`] : []), '', 'Nama:', 'Alamat:'].join(
+    '\n',
+  )
 }
 
 export const tautanWa = (wa, pesan) => `https://wa.me/${wa}${pesan ? '?text=' + encodeURIComponent(pesan) : ''}`

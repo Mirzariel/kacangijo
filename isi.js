@@ -7,6 +7,9 @@ window.NORMAN = {
     seruput: { langsung: 12000, shopeefood: 16000 },
     kunyah:  { langsung: 12000, shopeefood: 16000 },
     ketan:   { langsung: null, shopeefood: null },
+    // Air tebu Asya. Kalau dikosongkan, tidak bisa dipilih di nota pesanan.
+    tebuMurni: { langsung: 10000, shopeefood: null },
+    tebuLemon: { langsung: 10000, shopeefood: null },
   },
 
   // Nomor WhatsApp untuk pesanan. Contoh: '081234567890'
