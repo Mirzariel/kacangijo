@@ -52,5 +52,5 @@ Setelah mengubah `sumber/`, jalankan `npm run build` lalu commit hasilnya juga.
 ## Folder lain
 
 - `assets/`: foto botol, huruf, ikon.
-- `banding/` dan `rencana-bubur/`: website lama, tidak ikut dibangun.
+- `banding/`: website lama, tidak ikut dibangun.
 - `vercel.json`: alamat lama `/alus` dan `/utuh` dialihkan ke `/teguk/` dan `/seruput/`.
