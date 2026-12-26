@@ -39,7 +39,7 @@ test('pesan WhatsApp hanya menyebut varian yang dipilih', () => {
 test('air tebu ikut total dan disebut di sapaan', () => {
   const jumlah = { teguk: 1, tebuLemon: 2 }
   assert.equal(totalHarga({ ...HARGA, tebuLemon: { langsung: 10000 } }, jumlah, 'langsung'), 32000)
-  assert.match(pesanWa(jumlah, 32000), /^Halo, aku mau pesan minuman kacang ijo dan air tebu dong\n\nTeguk: 1 botol\nAir tebu Asya lemon: 2 botol/)
+  assert.match(pesanWa(jumlah, 32000), /^Halo, aku mau pesan minuman kacang ijo dan air tebu dong\n\nTeguk: 1 botol\nAir tebu lemon: 2 botol/)
   assert.match(pesanWa({ tebuMurni: 1 }, null), /^Halo, aku mau pesan air tebu dong/)
 })
 

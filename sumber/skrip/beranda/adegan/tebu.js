@@ -1,4 +1,4 @@
-/* Air tebu Asya: botol murni dan lemon di depan batang tebu. */
+/* Air tebu: botol murni dan lemon di depan batang tebu. */
 import {
   CanvasTexture,
   CylinderGeometry,
@@ -139,7 +139,7 @@ export function adeganTebu(alat) {
       lemon = botol('tebuLemon')
     g.add(murni.g, lemon.g)
     const iris = irisan(1.9, g)
-    iris.position.set(7.6, 4.8, 2.4)
+    iris.position.set(8.4, 4.7, 1.6)
     const lantai = irisan(1.9, g)
     lantai.position.set(1.5, 0.22, 7.2)
     const bulat = [lemonBulat(8.6, 6, 0.5, g), lemonBulat(5.3, 7.6, -0.5, g)]

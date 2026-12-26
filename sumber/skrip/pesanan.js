@@ -1,6 +1,6 @@
 /* Hitungan harga dan pesan WhatsApp. Tidak menyentuh halaman, jadi bisa dites sendiri. */
 export const VARIAN = ['teguk', 'seruput', 'kunyah']
-/** Air tebu merek Asya, produk terpisah dari kacang ijo. Hilang dari nota kalau harganya dikosongkan. */
+/** Air tebu, produk terpisah dari kacang ijo. Hilang dari nota kalau harganya dikosongkan. */
 export const TEBU = ['tebuMurni', 'tebuLemon']
 export const SEMUA = [...VARIAN, ...TEBU]
 export const NAMA = {
@@ -8,8 +8,8 @@ export const NAMA = {
   seruput: 'Seruput',
   kunyah: 'Kunyah',
   ketan: 'Ketan hitam',
-  tebuMurni: 'Air tebu Asya murni',
-  tebuLemon: 'Air tebu Asya lemon',
+  tebuMurni: 'Air tebu murni',
+  tebuLemon: 'Air tebu lemon',
 }
 export const MAKS = 99
 const sapa = apa => `Halo, aku mau pesan ${apa} dong`
