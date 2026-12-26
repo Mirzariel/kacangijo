@@ -12,7 +12,6 @@ Website untuk membandingkan dua tampilan brand minuman kacang ijo Norman: **Muda
 | `style.css` | Warna, huruf, dan tata letak kedua mode. |
 | `script.js` | Ganti mode dan pembanding geser. |
 | `assets/` | Gambar botol 3D, stiker, foto profil, pola, dan huruf. |
-| `rencana-bubur/` | Presentasi lama untuk konsep bubur kacang ijo, disimpan sebagai arsip. |
 
 ## Yang belum pasti
 Harga, warna asli minuman, dan merek santan. Gambar botol adalah gambar 3D, bukan foto.
